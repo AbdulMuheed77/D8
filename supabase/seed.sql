@@ -1,0 +1,2 @@
+-- Demo auth users are provisioned by the localhost-only scripts/seed-demo-users.mjs
+-- after local migrations are applied. No production demo identities are inserted here.

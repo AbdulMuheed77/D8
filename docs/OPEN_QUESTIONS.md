@@ -6,6 +6,8 @@ These values were blank in the supplied brief. Build settings as editable values
 |---|---|---|
 | Domain | No public domain configured | Confirm domain and DNS owner |
 | First admin email | No production admin seeded | Provide owner email for invitation |
+| QalamGah Supabase project | No academy project identified; connected `kpBook` was left untouched | Provide/create the correct project and its URL/publishable key |
+| Owner bootstrap | No confirmed owner email or trusted bootstrap identity | Confirm who should receive the one-time owner role |
 | Logo | Use text wordmark until supplied | Provide approved logo and usage variants |
 | Phone / WhatsApp | No contact destination configured | Provide business number and WhatsApp preference |
 | Campus address | One editable setting, not published until confirmed | Confirm exact address (brief notes competing 42-B/24-B values) |

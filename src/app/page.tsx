@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
+import { AppShell, Button, ConfirmDialog, DataTable, EmptyState, GlassCard, StatusBadge, ToastStack, useToasts } from "@/components/ui/primitives";
 
 const tokens = [
   ["Ink", "#0E2A2B", "Primary text"],
@@ -12,6 +16,11 @@ const tokens = [
 ];
 
 export default function UiKitPage() {
+  const [selectedGoal, setSelectedGoal] = useState("Career growth");
+  const [notice, setNotice] = useState("");
+  const [showOutline, setShowOutline] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const { items, add, dismiss } = useToasts();
   return (
     <main className="min-h-screen px-5 py-10 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-7xl">
@@ -29,11 +38,11 @@ export default function UiKitPage() {
             <p className="eyebrow">Buttons and chips</p>
             <h2 className="section-title mt-2">Clear, tactile actions</h2>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button className="button-primary" type="button">Explore courses</button>
-              <button className="button-secondary" type="button">View outline</button>
-              <button className="chip" type="button" aria-pressed="true">Career growth</button>
-              <button className="chip" type="button" aria-pressed="false">Matric</button>
+              <button className="button-primary" type="button" onClick={() => setNotice("The course catalogue is part of a later build phase.")}>Explore courses</button>
+              <button className="button-secondary" type="button" aria-expanded={showOutline} onClick={() => setShowOutline(!showOutline)}>{showOutline ? "Hide outline" : "View outline"}</button>
+              {["Career growth", "Matric"].map((goal) => <button className="chip" key={goal} type="button" aria-pressed={selectedGoal === goal} onClick={() => setSelectedGoal(goal)}>{goal}</button>)}
             </div>
+            {(notice || showOutline) && <div className="mt-4 rounded-xl border border-teal-900/10 bg-white p-4 text-sm" role="status">{notice || "Sample outline: foundations, guided practice, and a final project."}</div>}
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               <label className="field-label">Search courses
                 <input className="text-field mt-2" type="search" placeholder="Try web development" />
@@ -97,6 +106,28 @@ export default function UiKitPage() {
             <button className="button-primary mt-5" type="button">مزید جانیں</button>
           </article>
         </section>
+
+        <section className="mt-8 glass-panel p-5 sm:p-8">
+          <p className="eyebrow">App shell and responsive table</p>
+          <h2 className="section-title mt-2">Reusable portal structure</h2>
+          <AppShell active="My courses">
+            <GlassCard className="h-full">
+              <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="section-title">My courses</h3><p className="text-muted">A scoped portal shell with mobile navigation.</p></div><Button variant="secondary" type="button" onClick={() => add("Preview notification added.", "info")}>Show toast</Button></div>
+              <div className="mt-5"><DataTable headers={["Course", "Progress", "Status"]} rows={[["Full-Stack Web", "6 of 8 chapters", "Active"], ["Digital Marketing", "Not started", "Awaiting payment"]]} /></div>
+              <div className="mt-4 flex flex-wrap items-center gap-3"><StatusBadge>Active</StatusBadge><StatusBadge tone="warning">Under review</StatusBadge><Button type="button" onClick={() => setDialogOpen(true)}>Open confirmation</Button></div>
+            </GlassCard>
+          </AppShell>
+          <div className="mt-5"><EmptyState title="No records yet" detail="Empty states explain the next useful action without showing invented activity." action={<Button variant="secondary" type="button" onClick={() => add("This control is an example action.", "info")}>See how it works</Button>} /></div>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="state-example" aria-label="Loading state"><span className="skeleton skeleton-heading" /><span className="skeleton" /><span className="skeleton skeleton-short" /><small>Loading</small></div>
+            <div className="state-example"><strong>Could not load this list</strong><span className="text-muted">Check the connection and try again.</span><Button variant="secondary" type="button" onClick={() => add("Retry requested. The data service is not connected in this preview.", "warning")}>Retry</Button></div>
+            <div className="state-example"><strong>Access is restricted</strong><span className="text-muted">Your role does not allow this page.</span></div>
+            <div className="state-example"><strong>You are offline</strong><span className="text-muted">Reconnect to sync your latest work.</span></div>
+            <div className="state-example sm:col-span-2"><strong>Long-content surface</strong><span className="text-muted">Reading content stays on a solid white surface. This sample block demonstrates comfortable line length, clear hierarchy, and the solid background used for policies, lecture notes, and exam questions. On smaller screens it wraps within the available width and the navigation remains reachable.</span></div>
+          </div>
+        </section>
+        <ToastStack items={items} dismiss={dismiss} />
+        <ConfirmDialog open={dialogOpen} title="Review this example action?" detail="This preview does not change academy data. It demonstrates the confirmation pattern used before a consequential action." onCancel={() => setDialogOpen(false)} onConfirm={() => { setDialogOpen(false); add("Example action confirmed.", "success"); }} />
 
         <footer className="py-10 text-center text-sm text-muted">QalamGah Academy · Design system preview · <Link href="/dev/ui" className="text-link">Open /dev/ui</Link></footer>
       </div>

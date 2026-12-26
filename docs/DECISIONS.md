@@ -8,3 +8,8 @@
 - **Unknown service choices:** Keep gateway, video, email, and AI behind adapters and environment variables. Do not select a paid vendor until owner credentials and commercial requirements are available.
 - **Locale:** Store UTC timestamps and display in `Asia/Karachi`; default address, owner contact, and payment accounts remain editable settings. Missing owner-provided values are captured in `OPEN_QUESTIONS.md`.
 - **Accessibility and motion:** Keep visible focus, labels, reduced-motion CSS, and readable solid surfaces as shared defaults.
+- **Supabase SDK:** Pin `@supabase/ssr` 0.12.7 and `@supabase/supabase-js` 2.121.0 after checking the current Supabase SSR guide. Use cookie-based SSR clients and `getUser()` for protected requests; never authorize from editable user metadata.
+- **Roles:** Store `student`, `teacher`, `admin`, and `owner` in `profiles.role`. New auth users always start as pending students. Staff roles can only be claimed from a database invitation matching the verified auth email. No browser signup accepts a role field.
+- **Local Supabase:** Use CLI 3.8.0 with `config.jsonc`. The CLI reports valid configuration. Local OTP templates send a six-digit token to both new and existing users.
+- **Demo identities:** Use test accounts only on localhost; the seed script refuses non-local hosts and production mode. Production owner bootstrap is a trusted one-time operator action, not a public signup flow.
+- **Hosted project:** The connected `kpBook` project is unrelated/unconfirmed and remains untouched. This app has no configured QalamGah project.
