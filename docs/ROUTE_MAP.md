@@ -8,10 +8,49 @@ Desktop, mobile, and night design exports map to a responsive themed route; they
 | Student access | `/sign-in`, `/sign-in/code`, `/staff/sign-in`, `/staff/sign-in/code`, `/onboarding`, `/waiting`, `/device-reset`, `/session-moved`, `/paused`, `/no-permission` |
 | Student portal | `/app`, `/app/announcements`, `/app/courses`, `/app/courses/[slug]`, `/app/learn/[lectureId]`, `/app/exams`, `/app/exams/[id]`, `/app/exams/[id]/attempt`, `/app/exams/[id]/result`, `/app/certificates`, `/app/payments`, `/app/feedback`, `/app/profile`, `/app/assistant` |
 | Checkout and payments | `/checkout/[course]`, `/payments/[id]` |
-| Staff and admin | `/teacher`, `/admin`, `/admin/courses`, `/admin/courses/[id]`, `/admin/students`, `/admin/students/[id]`, `/admin/payments`, `/admin/receipts`, `/admin/exams`, `/admin/exams/[id]`, `/admin/exams/[id]/import`, `/admin/exams/[id]/results`, `/admin/assistant`, `/admin/website`, `/admin/reports`, `/admin/settings` |
+| Staff and admin | `/teacher`, `/teacher/courses`, `/teacher/exams`, `/teacher/students`, `/teacher/feedback`, `/teacher/lectures/new`, `/teacher/exams/new`, `/admin`, `/admin/courses`, `/admin/courses/[id]`, `/admin/students`, `/admin/students/[id]`, `/admin/payments`, `/admin/receipts`, `/admin/exams`, `/admin/exams/[id]`, `/admin/exams/[id]/import`, `/admin/exams/[id]/results`, `/admin/assistant`, `/admin/website`, `/admin/reports`, `/admin/settings` |
+| Popup design previews | `/preview/popups/welcome`, `/preview/popups/exam-live`, `/preview/popups/payment-reminder`, `/preview/popups/giveaway-winner`, `/preview/popups/academy-announcement` |
 | Shared overlays | Popup engine, global toast stack, role-limited global search, confirmation dialogs |
 | Development preview | `/dev/ui` (Phase 1 only) |
+
+Implemented UI screens: public routes `/`, `/courses` (local search and subject filters; static course content), `/courses/[slug]` (statically generated course detail pages), `/results`, `/verify`, `/about`, `/teachers`, `/contact`, `/faqs`, `/privacy`, `/terms`, `/refund-policy`; student UI preview `/app` (active-student guard is enforced when Supabase is configured).
 
 Implemented in Phase 2 so far: `/sign-in`, `/sign-in/code`, `/staff/sign-in`, `/staff/sign-in/code`, `/onboarding`, `/waiting`, `/device-reset`, `/session-moved`, `/paused`, `/no-permission`, `/auth/callback`, `/api/session/register`, plus Next.js `proxy.ts` access gates. Most portal routes remain to be built.
 
 Common missing/error routes to add: `404`, server error, offline, maintenance, and no-permission. Route handlers and server actions are not implemented yet.
+
+Implemented student portal previews: /app/announcements, /app/courses, /app/courses/[slug], /app/learn/sample-lecture, /app/exams and local practice flow, /app/certificates, and /app/payments.
+
+Implemented five popup design previews under `/preview/popups/[type]`; each is reachable from `/admin/website` and is explicitly marked as unsent sample content.
+
+Implemented student portal previews now also include /app/profile.
+
+Implemented student portal previews now also include /app/feedback.
+
+Implemented student portal previews now also include /app/assistant.
+
+Implemented checkout preview: /checkout/[course] (local course summary; payment remains unavailable).
+
+Implemented payment detail preview: /payments/[id] (receipt details remain unavailable until records are connected).
+
+Implemented staff preview: /teacher (active teacher access required when Supabase is configured).
+
+Implemented staff preview now also includes /admin (admin or owner role required when Supabase is configured).
+
+Teacher workspace coverage now includes overview, courses, exams, students, feedback, upload lecture, and create exam screens. /admin/courses is also implemented with a static, read-only preview.
+
+Implemented admin course detail/builder preview: /admin/courses/[id] (static course content is read-only).
+
+Five more admin screens are implemented: /admin/students, /admin/students/[id], /admin/payments, /admin/receipts, and /admin/exams.
+
+Implemented five more admin screens: exam details, question import, exam results, assistant management, and website content.
+
+
+Implemented five more screens: /admin/reports, /admin/settings, /verify/[code], /teachers/[slug], and the global not-found page.
+
+| Payment journey previews | /preview/payments/transfer, /preview/payments/upload, /preview/payments/review, /preview/payments/receipt, /preview/payments/cash-receipt |
+
+| Learning and player previews | /preview/learning/assistant-chat, /preview/learning/assistant-floating, /preview/learning/assistant-no-answer, /preview/learning/lesson-cinema, /preview/learning/lesson-hidden |
+
+| Night mode previews | /preview/night/student-dashboard, /preview/night/admin-overview, /preview/night/lesson-player |
+| Exam and notification previews | /preview/exams/tab-switch-warning, /preview/notifications/toast-states |
