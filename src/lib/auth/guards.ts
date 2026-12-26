@@ -35,3 +35,17 @@ export async function requireActiveStudent() {
   if (context.profile.status !== "active") redirect("/paused");
   return context;
 }
+
+export async function requireActiveTeacher() {
+  const context = await requireRole(["teacher"]);
+  if (context.profile.status === "pending") redirect("/waiting");
+  if (context.profile.status !== "active") redirect("/paused");
+  return context;
+}
+
+export async function requireActiveAdmin() {
+  const context = await requireRole(["admin", "owner"]);
+  if (context.profile.status === "pending") redirect("/waiting");
+  if (context.profile.status !== "active") redirect("/paused");
+  return context;
+}

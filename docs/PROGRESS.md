@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Phase 2 — database, security, sign-in, role checks, onboarding, and device/session foundations.
+Phase 3 — public website and course discovery screens (UI-first; service connections deferred).
 
 ## Phase 0 and Phase 1 complete
 
@@ -17,6 +17,31 @@ Phase 2 — database, security, sign-in, role checks, onboarding, and device/ses
 - Added cookie-based SSR/browser clients, optimistic Next.js proxy auth redirects, server-side role guard helpers, Google/email-code sign-in, staff invite-only sign-in, onboarding, waiting, paused, no-permission, device-reset, and session-moved routes.
 - Added server-only device registration with one active device slot per category, one active app session per account, moved-session checks, and staff-reviewed device reset requests. Token hashes are excluded from browser-readable columns.
 - Added localhost-only demo account seeding and pgTAP checks for RLS, write grants, protected role/status fields, and RPC access.
+
+## Public screens implemented
+
+- `/` — responsive Stitch-inspired public home screen with local image assets and static calls to action.
+- `/courses` — responsive course catalogue with local search, subject filters, empty state, and static course cards. No database or payment calls are made from this screen.
+- `/courses/[slug]` — responsive course detail screen with outcomes, chapter outline, instructor, and sign-in CTA. Detail pages are statically generated from the local catalogue.
+- `/results` — public results lookup screen with responsive ID form and guidance. Lookup stays local and explicitly reports that the result service is not connected.
+- `/verify` — public certificate verification screen with local code form, certificate guidance, and a service-not-connected state.
+- `/about` — public academy overview with learning principles, principal introduction, instructor cards, and course CTA.
+- `/teachers` — public instructor screen with subject shortcuts, teacher profiles, and course links.
+- `/contact` — public contact screen with local-only question form and clearly marked unconfirmed academy contact details.
+- `/faqs` — public FAQ screen with local category filtering and accordion answers, avoiding unconfirmed policy promises.
+- `/privacy` — privacy notice draft with visible review status and open data-practice details for owner/legal confirmation.
+- `/terms` — terms of use draft with review status and unconfirmed account, course, assessment, and payment rules clearly identified.
+- `/refund-policy` — refund policy draft with no invented eligibility, deadline, or refund amount.
+- `/app` — student dashboard UI preview with sample-only progress, disabled not-yet-built portal modules, and active-student guard when Supabase is configured.
+- `/app/courses` — student course area showing available static outlines while clearly stating enrolment and saved progress are not connected.
+- `/app/courses/[slug]` — student course path with chapter outline, course details, and explicit unavailable progress/lesson states.
+- `/app/announcements` — student announcement screen with example notice cards and clear feed-not-connected status.
+- `/app/learn/sample-lecture` — sample lesson player layout with chapter context and no real playback/progress.
+- `/app/exams` — student exam center with upcoming/completed empty states until assessment data is connected.
+- `/app/exams/sample-exam` — practice exam details and rules page that links to the local practice preview.
+- `/app/exams/sample-exam/attempt` — timed local practice attempt with question navigation and a non-persistent sample score.
+- `/app/exams/sample-exam/result` — local practice score summary with retry/course navigation; no score persistence.
+- `/app/certificates` — student certificate collection empty state with public verification link; certificate data is not connected.
 
 ## Verification and limits
 
@@ -38,4 +63,47 @@ Phase 2 — database, security, sign-in, role checks, onboarding, and device/ses
 
 ## Next phase
 
-When the above passes, Phase 3 is the public website, catalogue search/filtering, leads, and certificate verification.
+Continue the student portal route map with course, exam, payment, certificate, profile, and support screens, then proceed to staff screens. Keep owner-confirmed values separate from design-only sample content; connect real data after the UI pass.
+
+- /app/payments - student payment history preview with an honest no-records state, no real fees or transaction entries, and links to confirmed policy/support pages.
+
+- /app/profile - student profile overview with unavailable account details, clear no-save preview notice, and links to sign-in/device help and academy support.
+
+- /app/feedback - interactive local feedback draft with topic, rating, message counter, and preview-only confirmation; nothing is sent or saved.
+
+- /app/assistant - learning-assistant chat preview with suggested prompts and a local unsent draft; no AI reply or external request is made.
+
+- /checkout/[course] - responsive enrolment review preview driven by the local course catalogue; fee is unconfirmed and payment continuation is disabled.
+
+- /payments/[id] - payment receipt detail preview with a no-record state, guarded student access when Supabase is configured, and no fabricated transaction or receipt values.
+
+- /teacher - teacher workspace preview with honest unavailable states for course, learner, and review data; teacher role/status guard applies when Supabase is configured.
+
+- /admin - administration overview preview with clear unconnected-record states, inert future management areas, and active admin/owner role guard when Supabase is configured.
+
+- /teacher/courses, /teacher/exams, /teacher/students, /teacher/feedback - teacher-only screens with explicit unconnected-data states and working cross-navigation.
+- /teacher/lectures/new, /teacher/exams/new - local lecture/exam draft previews; drafts are not uploaded, saved, or published.
+- /admin/courses - searchable static catalogue management preview with editing disabled and clear distinction from live admin records.
+
+- /admin/courses/[id] - read-only course builder preview with learning outcomes, chapters, and clear unconnected teacher/enrolment status; course rows link to this screen.
+
+- /admin/students, /admin/students/[id], /admin/payments, /admin/receipts, /admin/exams - five admin previews with role guards, no-record states, and links between related screens.
+
+- /admin/exams/[id], /admin/exams/[id]/import, /admin/exams/[id]/results - admin exam details, local question-file selection preview, and empty result review screens.
+- /admin/assistant - knowledge-source and student-chat review preview with no connected conversations.
+- /admin/website - public page review and disabled message/popup publishing controls.
+
+- /admin/reports - report overview preview with unavailable metrics, no exports, and links to report sources.
+- /admin/settings - academy/team configuration review with disabled changes and owner-confirmation notes.
+- /verify/[code] - certificate result detail screen that clearly marks verification unavailable.
+- /teachers/[slug] - public instructor profile with related course paths from the local catalogue.
+- 
+ot-found.tsx - responsive global 404 page with home, course, and support links.
+
+Implemented five popup design previews: welcome, exam notice, payment information, sample giveaway announcement, and academy update. Each has a local route under /preview/popups/[type], previous/next navigation, and an explicit unsent preview notice; /admin/website links to all five.
+
+Implemented five payment-flow screens under /preview/payments/[step]: payment method selection, proof upload, under-review/update-requested states, sample receipt, and admin cash receipt entry. They are linked from student payment overview or admin receipts and do not collect or save payments.
+
+Implemented five learning previews under /preview/learning/[screen]: full-page assistant chat, floating assistant window, unavailable answer, cinema lesson player, and lesson access-unavailable state. Assistant and lesson actions remain disabled until their services and course access are connected.
+
+Implemented the final five Stitch preview screens: student dashboard, admin overview, and lesson player night modes; the exam tab-switch warning; and interactive success/info/warning/error toast states. All are local design previews, with automatic exam submission and live data disabled.
