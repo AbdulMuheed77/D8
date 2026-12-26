@@ -1,0 +1,7 @@
+export const popupPreviews = [
+  { slug: "welcome", kind: "WELCOME MESSAGE", icon: "overview" as const, title: "Welcome to your learning space.", body: "Find a course path, take your next step, and keep learning at a pace that works for you.", action: "Explore courses", href: "/courses", tone: "welcome" },
+  { slug: "exam-live", kind: "ASSESSMENT NOTICE", icon: "exams" as const, title: "An assessment is ready to review.", body: "Exam schedules and instructions will appear here after assessment records are connected.", action: "Review exams", href: "/app/exams", tone: "exam" },
+  { slug: "payment-reminder", kind: "PAYMENT INFORMATION", icon: "payments" as const, title: "Payment information update.", body: "Confirmed charges and payment status will be available in your student portal when billing records are connected.", action: "Open payment overview", href: "/app/payments", tone: "payment" },
+  { slug: "giveaway-winner", kind: "SAMPLE ANNOUNCEMENT", icon: "certificates" as const, title: "A community celebration.", body: "This design preview shows how an academy giveaway announcement could appear. It does not identify a real winner.", action: "View academy updates", href: "/app/announcements", tone: "celebration" },
+  { slug: "academy-announcement", kind: "ACADEMY UPDATE", icon: "announcements" as const, title: "New learning paths are ready to explore.", body: "Browse the current course catalogue and find a subject that fits your next learning goal.", action: "View courses", href: "/courses", tone: "announcement" },
+];
