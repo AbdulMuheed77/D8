@@ -6,6 +6,7 @@ const nav = [
   { key: "overview", label: "Overview", href: "/admin", icon: "overview" as const },
   { key: "courses", label: "Courses", href: "/admin/courses", icon: "courses" as const },
   { key: "students", label: "Students", href: "/admin/students", icon: "profile" as const },
+  { key: "leads", label: "Leads", href: "/admin/leads", icon: "profile" as const },
   { key: "payments", label: "Payments", href: "/admin/payments", icon: "payments" as const },
   { key: "receipts", label: "Receipts", href: "/admin/receipts", icon: "certificates" as const },
   { key: "exams", label: "Exams", href: "/admin/exams", icon: "exams" as const },

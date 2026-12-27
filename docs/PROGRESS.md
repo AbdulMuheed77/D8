@@ -51,14 +51,14 @@ Phase 3 — public website and course discovery screens (UI-first; service conne
 - `npm run build`: pass.
 - `npm run audit:ui`: pass for 12 routes and 9 internal destinations against the production build.
 - `npm run test:db`: not run. `supabase start` could not connect to Docker Desktop's Linux engine because it is not running.
-- A D8 Institute hosted Supabase project has been created in West EU (Ireland); its `main` branch is labelled Production. The unrelated `kpBook` project remains untouched. No app keys are configured locally.
-- The database migration is not applied or SQL-tested yet. Auth flows show a clear setup state without keys. Google provider credentials and hosted OTP templates still need configuration.
+- A D8 Institute hosted Supabase project has been created in West EU (Ireland); its `main` branch is labelled Production. The unrelated `kpBook` project remains untouched. The local URL and publishable key are now configured in the ignored `.env.local` file.
+- Identity and device/session migrations were applied to the hosted project. Their pgTAP suite still needs a runnable database test environment. Google provider credentials and hosted OTP templates still need configuration.
 - Database SQL and pgTAP assertions cover device registration privileges, but database execution and runtime auth behavior remain unverified until Docker and a D8 Institute Supabase configuration are available.
 
 ## Remaining Phase 2 work
 
-1. Configure local `.env.local` without sharing secrets, run local Supabase with Docker, apply/reset migrations, fix SQL errors, run pgTAP, and seed/test demo accounts.
-2. Exercise email OTP and Google sign-in against configured local/provider settings, then run the expanded pgTAP suite and localhost-only demo seed.
+1. Set up an isolated local Supabase test database when Docker is available, run pgTAP, and seed/test demo accounts.
+2. Exercise email OTP and Google sign-in against configured hosted/provider settings, then run the expanded database suite.
 3. Re-run the interaction inventory with runtime-auth verification status after those services are connected.
 
 ## Next phase
@@ -107,3 +107,11 @@ Implemented five payment-flow screens under /preview/payments/[step]: payment me
 Implemented five learning previews under /preview/learning/[screen]: full-page assistant chat, floating assistant window, unavailable answer, cinema lesson player, and lesson access-unavailable state. Assistant and lesson actions remain disabled until their services and course access are connected.
 
 Implemented the final five Stitch preview screens: student dashboard, admin overview, and lesson player night modes; the exam tab-switch warning; and interactive success/info/warning/error toast states. All are local design previews, with automatic exam submission and live data disabled.
+
+## Current work resumed — public enquiry flow
+
+- Added a hosted `public.leads` table with RLS, admin/owner-only inbox access, private notes, status tracking, and a server-side submit function with email validation and a per-email hourly limit.
+- Applied migration `20261227095552_public_leads_and_admin_inbox` to the D8 Institute hosted Supabase project. A transaction-scoped test called the submission function as `anon` and rolled the test row back.
+- Replaced the contact page's local preview form with a validated Next.js Server Action and built the admin lead inbox at `/admin/leads`.
+- Admin save behavior and full browser journey still need testing against a real app admin account. The hosted `profiles` table currently has no account rows, so no admin user exists to sign into the inbox yet.
+- Next work is to connect other non-course, non-video modules and update this report as each vertical flow is tested.

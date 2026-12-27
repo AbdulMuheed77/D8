@@ -1,11 +1,11 @@
 import Link from "next/link";
 
 const sections = [
-  ["Information you provide", "The academy may ask for details such as your name, email address, account information, course activity, or a question you send. The exact information collected depends on the features that are enabled."],
+  ["Information you provide", "When you send a question through the contact form, D8 Institute stores your name, email address, topic, and message in its hosted database so staff can respond. The form also records that you acknowledged this notice. Do not send passwords or payment-card details."],
   ["How information may be used", "Information may be used to provide learning access, support student accounts, manage course participation, respond to questions, and maintain the safety of the platform."],
   ["Learning and assessment records", "If these features are enabled, course progress, assessment attempts, results, and certificate records may be associated with a student account. Access rules and retention periods need to be confirmed before launch."],
   ["Service providers", "The academy may use service providers to host the platform, authenticate accounts, deliver learning content, or operate other features. Provider names, locations, and data handling terms must be listed after they are selected."],
-  ["Retention and security", "The academy should keep information only for an approved period and use suitable safeguards. Specific retention schedules and security practices need owner confirmation and legal review."],
+  ["Retention and security", "Contact enquiries are visible only to signed-in academy admins and the owner. An approved retention schedule and additional security practices need owner confirmation and legal review."],
   ["Your choices and questions", "Before publication, the academy should explain how students can request access, correction, or deletion where applicable, and provide a confirmed contact channel for privacy questions."],
 ];
 

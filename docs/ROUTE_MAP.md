@@ -8,12 +8,14 @@ Desktop, mobile, and night design exports map to a responsive themed route; they
 | Student access | `/sign-in`, `/sign-in/code`, `/staff/sign-in`, `/staff/sign-in/code`, `/onboarding`, `/waiting`, `/device-reset`, `/session-moved`, `/paused`, `/no-permission` |
 | Student portal | `/app`, `/app/announcements`, `/app/courses`, `/app/courses/[slug]`, `/app/learn/[lectureId]`, `/app/exams`, `/app/exams/[id]`, `/app/exams/[id]/attempt`, `/app/exams/[id]/result`, `/app/certificates`, `/app/payments`, `/app/feedback`, `/app/profile`, `/app/assistant` |
 | Checkout and payments | `/checkout/[course]`, `/payments/[id]` |
-| Staff and admin | `/teacher`, `/teacher/courses`, `/teacher/exams`, `/teacher/students`, `/teacher/feedback`, `/teacher/lectures/new`, `/teacher/exams/new`, `/admin`, `/admin/courses`, `/admin/courses/[id]`, `/admin/students`, `/admin/students/[id]`, `/admin/payments`, `/admin/receipts`, `/admin/exams`, `/admin/exams/[id]`, `/admin/exams/[id]/import`, `/admin/exams/[id]/results`, `/admin/assistant`, `/admin/website`, `/admin/reports`, `/admin/settings` |
+| Staff and admin | `/teacher`, `/teacher/courses`, `/teacher/exams`, `/teacher/students`, `/teacher/feedback`, `/teacher/lectures/new`, `/teacher/exams/new`, `/admin`, `/admin/courses`, `/admin/courses/[id]`, `/admin/students`, `/admin/students/[id]`, `/admin/leads`, `/admin/payments`, `/admin/receipts`, `/admin/exams`, `/admin/exams/[id]`, `/admin/exams/[id]/import`, `/admin/exams/[id]/results`, `/admin/assistant`, `/admin/website`, `/admin/reports`, `/admin/settings` |
 | Popup design previews | `/preview/popups/welcome`, `/preview/popups/exam-live`, `/preview/popups/payment-reminder`, `/preview/popups/giveaway-winner`, `/preview/popups/academy-announcement` |
 | Shared overlays | Popup engine, global toast stack, role-limited global search, confirmation dialogs |
 | Development preview | `/dev/ui` (Phase 1 only) |
 
 Implemented UI screens: public routes `/`, `/courses` (local search and subject filters; static course content), `/courses/[slug]` (statically generated course detail pages), `/results`, `/verify`, `/about`, `/teachers`, `/contact`, `/faqs`, `/privacy`, `/terms`, `/refund-policy`; student UI preview `/app` (active-student guard is enforced when Supabase is configured).
+
+The public `/contact` form now submits validated enquiries to Supabase. `/admin/leads` is an admin/owner-only inbox for status changes and private follow-up notes. Hosted database behavior is verified. Full signed-in admin browser testing remains pending until an academy owner account is provisioned.
 
 Implemented in Phase 2 so far: `/sign-in`, `/sign-in/code`, `/staff/sign-in`, `/staff/sign-in/code`, `/onboarding`, `/waiting`, `/device-reset`, `/session-moved`, `/paused`, `/no-permission`, `/auth/callback`, `/api/session/register`, plus Next.js `proxy.ts` access gates. Most portal routes remain to be built.
 

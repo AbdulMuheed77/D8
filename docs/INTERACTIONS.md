@@ -1044,3 +1044,13 @@ Phase 0 inventory from all supplied `code.html` files. Rows describe visible con
 | `toast_messages_success_info_warning_error` | button `close warning Chapter 3 Test closes in 10 minutes Start now to complete all 30 questions i` | Perform the labelled action | `to be mapped` | visitor / signed-in role; permission enforced by route | Clear confirmed state | Inline validation or retryable error | not started | `toast_messages_success_info_warning_error_2` |
 | `toast_messages_success_info_warning_error` | button `close error Could not upload screenshot Please choose a JPG or PNG image under 5 MB.` | Perform the labelled action | `to be mapped` | visitor / signed-in role; permission enforced by route | Clear confirmed state | Inline validation or retryable error | not started | `toast_messages_success_info_warning_error_3` |
 | `toast_messages_success_info_warning_error` | button `close /* D8 Institute — React + Framer Motion Interactive Runtime * Enhances static HT` | Perform the labelled action | `to be mapped` | visitor / signed-in role; permission enforced by route | Clear confirmed state | Inline validation or retryable error | not started | `toast_messages_success_info_warning_error_4` |
+
+## Added routes outside the original 65-screen export
+
+| Screen | Element | Expected behaviour | Route or action | Who | Success feedback | Failure feedback | Status | Test name |
+|---|---|---|---|---|---|---|---|---|
+| `contact` | name and email fields | Validate required contact identity | `submitContactLeadAction` | visitor / signed-in role | Enquiry confirmation after database response | Field validation or retryable service error | in progress | `contact_lead_submit_e2e` |
+| `contact` | topic and message fields | Validate allowed topic and message length | `submitContactLeadAction` | visitor / signed-in role | Enquiry stored for staff follow-up | Field validation or retryable service error | in progress | `contact_lead_validation_e2e` |
+| `contact` | privacy acknowledgement | Require acknowledgement before sending | `submitContactLeadAction` | visitor / signed-in role | Enquiry stored after consent | Clear consent validation | in progress | `contact_lead_consent_e2e` |
+| `admin_leads` | enquiry list | Read latest enquiries under admin/owner RLS | `/admin/leads` | admin / owner | Current queue and counts | Retryable database error | in progress | `admin_leads_read_e2e` |
+| `admin_leads` | status and private notes | Save follow-up status and notes | `updateLeadAction` | admin / owner | Saved status feedback | Permission or validation error | in progress | `admin_leads_update_e2e` |
