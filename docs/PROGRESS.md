@@ -119,4 +119,8 @@ Implemented the final five Stitch preview screens: student dashboard, admin over
 - Verified RLS is enabled and policies exist on all three new tables. Anonymous roles have no access to these tables. App-account browser tests remain pending because the hosted Auth project has no users.
 - Hardened the announcements and feedback policies to require an active, unmoved app session. Public contact intake now calls its rate-limited RPC only from server code using the server-side Supabase secret key. Supabase security advisors no longer report that lead RPC as anonymously executable.
 - Connected student profile fields, registered-device display, profile editing, and sign-out. Avatar upload still waits on the private storage bucket and owner-approved media rules.
+- Connected the admin student directory to protected profile records with search/status filters, live dashboard counts, account detail, registered devices, and device-reset request history.
+- Added admin student-status review using the existing database-authorized `review_student_account` RPC, including required reason and audit-log recording.
+- Pushed commit `cd848bb` to `master`; Vercel production deployment `dpl_DVMeiwrxUKv71oq5C7FySwzqx4PP` is Ready. Production contact page responds successfully. Protected routes return the sign-in redirect for unauthenticated requests as expected.
+- Added the next student-admin slice locally. Lint, typecheck, and production build pass. It includes account status review and approve/reject controls for open device-reset requests. It still needs a commit/deployment and signed-in E2E coverage once the owner account exists.
 - Next work is to connect other non-course, non-video modules and update this report as each vertical flow is tested.
