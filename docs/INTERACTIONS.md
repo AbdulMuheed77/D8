@@ -1054,3 +1054,16 @@ Phase 0 inventory from all supplied `code.html` files. Rows describe visible con
 | `contact` | privacy acknowledgement | Require acknowledgement before sending | `submitContactLeadAction` | visitor / signed-in role | Enquiry stored after consent | Clear consent validation | in progress | `contact_lead_consent_e2e` |
 | `admin_leads` | enquiry list | Read latest enquiries under admin/owner RLS | `/admin/leads` | admin / owner | Current queue and counts | Retryable database error | in progress | `admin_leads_read_e2e` |
 | `admin_leads` | status and private notes | Save follow-up status and notes | `updateLeadAction` | admin / owner | Saved status feedback | Permission or validation error | in progress | `admin_leads_update_e2e` |
+
+| Screen | Element | Expected behaviour | Route or action | Who | Success feedback | Failure feedback | Status | Test name |
+|---|---|---|---|---|---|---|---|---|
+| `app_announcements` | search and category/read filters | Filter the live announcement feed | `/app/announcements` | active student | Matching live notices | Clear empty-filter state | in progress | `student_announcements_filter_e2e` |
+| `app_announcements` | mark read and mark all as read | Persist per-student read state | `markAnnouncementReadAction` / `markAllAnnouncementsReadAction` | active student | Read state updates in feed | Retryable save error | in progress | `student_announcements_read_e2e` |
+| `admin_announcements` | create announcement form | Save validated draft or publish immediately | `createAnnouncementAction` | admin / owner | Saved/published status | Field validation or permission error | in progress | `admin_announcement_create_e2e` |
+| `admin_announcements` | status update | Publish, archive, or return item to draft | `updateAnnouncementStatusAction` | admin / owner | Status is persisted and revalidated | Retryable update error | in progress | `admin_announcement_status_e2e` |
+| `app_feedback` | rating, topic, message, consent | Submit private student feedback | `saveFeedbackAction` | active student | Pending review appears in history | Validation or retryable save error | in progress | `student_feedback_submit_e2e` |
+| `app_feedback` | edit pending feedback | Save changes while the item remains pending | `saveFeedbackAction` | feedback owner | Updated draft confirmation | Reviewed item is locked | in progress | `student_feedback_edit_e2e` |
+| `admin_feedback` | review status and response | Approve/reject and store a response | `reviewFeedbackAction` | admin / owner | Review status shown to student | Permission or validation error | in progress | `admin_feedback_review_e2e` |
+| `app_profile` | contact fields | Save name, WhatsApp, city, and learning mode | `saveProfileAction` | active student | Saved confirmation and refreshed profile | Validation or retryable save error | in progress | `student_profile_save_e2e` |
+| `app_profile` | registered device list | Show only the signed-in student's safe device metadata | `/app/profile` | active student | Current registered slots | Empty or retryable data state | in progress | `student_profile_devices_e2e` |
+| `app_profile` | sign-out | End the current auth session and clear its app-session cookie | `signOutStudentAction` | active student | Redirect to sign-in | Retryable auth error | in progress | `student_signout_e2e` |

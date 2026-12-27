@@ -1,5 +1,5 @@
 const base = process.env.AUDIT_BASE_URL ?? "http://localhost:3000";
-const paths = ["/", "/contact", "/dev/ui", "/sign-in", "/sign-in/code?email=demo%40example.test", "/staff/sign-in", "/staff/sign-in/code?email=demo%40example.test", "/onboarding", "/waiting", "/device-reset", "/session-moved", "/paused", "/no-permission", "/admin/leads"];
+const paths = ["/", "/contact", "/dev/ui", "/sign-in", "/sign-in/code?email=demo%40example.test", "/staff/sign-in", "/staff/sign-in/code?email=demo%40example.test", "/onboarding", "/waiting", "/device-reset", "/session-moved", "/paused", "/no-permission", "/app/announcements", "/app/feedback", "/app/profile", "/admin/leads", "/admin/announcements", "/admin/feedback"];
 let failures = 0;
 const checkedLinks = new Set();
 

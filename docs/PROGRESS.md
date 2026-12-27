@@ -114,4 +114,9 @@ Implemented the final five Stitch preview screens: student dashboard, admin over
 - Applied migration `20261227095552_public_leads_and_admin_inbox` to the D8 Institute hosted Supabase project. A transaction-scoped test called the submission function as `anon` and rolled the test row back.
 - Replaced the contact page's local preview form with a validated Next.js Server Action and built the admin lead inbox at `/admin/leads`.
 - Admin save behavior and full browser journey still need testing against a real app admin account. The hosted `profiles` table currently has no account rows, so no admin user exists to sign into the inbox yet.
+- Applied `20261227102418_connected_announcements_feedback` remotely. Added RLS-protected announcements, per-student read status, and private feedback/moderation tables.
+- Connected student announcement search/category/read filters, mark-read and mark-all actions, admin announcement drafts/publishing/status updates, student feedback submission/editing, and admin review/response screens.
+- Verified RLS is enabled and policies exist on all three new tables. Anonymous roles have no access to these tables. App-account browser tests remain pending because the hosted Auth project has no users.
+- Hardened the announcements and feedback policies to require an active, unmoved app session. Public contact intake now calls its rate-limited RPC only from server code using the server-side Supabase secret key. Supabase security advisors no longer report that lead RPC as anonymously executable.
+- Connected student profile fields, registered-device display, profile editing, and sign-out. Avatar upload still waits on the private storage bucket and owner-approved media rules.
 - Next work is to connect other non-course, non-video modules and update this report as each vertical flow is tested.

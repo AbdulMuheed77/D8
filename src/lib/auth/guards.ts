@@ -17,7 +17,7 @@ export async function requireProfile() {
     p_session_hash: hashSessionToken(appSessionToken),
   });
   if (sessionError || !appSession) redirect("/session-moved");
-  const { data: profile, error } = await supabase.from("profiles").select("id, role, status, is_onboarded, full_name, status_reason").eq("id", user.id).maybeSingle();
+  const { data: profile, error } = await supabase.from("profiles").select("id, role, status, is_onboarded, full_name, student_number, status_reason").eq("id", user.id).maybeSingle();
   if (error || !profile) redirect("/sign-in?error=profile");
   return { supabase, user, profile: { ...profile, role: profile.role as AppRole, status: profile.status as AccountStatus } };
 }

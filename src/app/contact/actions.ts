@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { createServiceSupabaseClient } from "@/lib/supabase/service";
 
 const contactLeadSchema = z.object({
   name: z.string().trim().min(2, "Enter your name.").max(120, "Name must be 120 characters or fewer."),
@@ -27,7 +27,7 @@ export async function submitContactLeadAction(_previous: ContactLeadState, formD
   if (!parsed.success) return { status: "error", message: parsed.error.issues[0]?.message ?? "Review the form and try again." };
 
   try {
-    const supabase = await createServerSupabaseClient();
+    const supabase = createServiceSupabaseClient();
     const { error } = await supabase.rpc("submit_lead", {
       p_name: parsed.data.name,
       p_email: parsed.data.email,
