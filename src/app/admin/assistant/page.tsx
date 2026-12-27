@@ -3,6 +3,8 @@ import { PortalIcon } from "@/components/portal-icon";
 import { AdminWorkspaceShell } from "@/components/admin-workspace-shell";
 import { requireActiveAdmin } from "@/lib/auth/guards";
 
+export const instant = false;
+
 export default async function AdminAssistantPage() {
   const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   if (configured) await requireActiveAdmin();
