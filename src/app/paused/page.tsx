@@ -5,7 +5,7 @@ import { requireProfile } from "@/lib/auth/guards";
 export const instant = false;
 
 export default async function PausedPage() {
-  if (!hasSupabaseConfig()) return <main className="auth-page"><section className="auth-card solid-panel"><h1 className="section-title">Account status unavailable</h1><p className="text-muted">Connect the QalamGah Supabase project to check access.</p></section></main>;
+  if (!hasSupabaseConfig()) return <main className="auth-page"><section className="auth-card solid-panel"><h1 className="section-title">Account status unavailable</h1><p className="text-muted">Connect the D8 Institute Supabase project to check access.</p></section></main>;
   const { profile } = await requireProfile();
   if (profile.status === "active") redirect("/app");
   const paused = profile.status === "paused";

@@ -19,9 +19,9 @@ export function AssistantPanel() {
   }
 
   return <section className="assistant-chat-card" aria-label="Assistant message preview">
-    <div className="assistant-chat-top"><div><span className="assistant-live-mark"><i/>Preview mode</span><h2>Learning chat</h2></div><span className="assistant-chat-avatar" aria-hidden="true">Q</span></div>
+    <div className="assistant-chat-top"><div><span className="assistant-live-mark"><i/>Preview mode</span><h2>Learning chat</h2></div><span className="assistant-chat-avatar" aria-hidden="true">D</span></div>
     <div className="assistant-conversation">
-      <div className="assistant-welcome-message"><span className="assistant-message-mark" aria-hidden="true">Q</span><div><strong>Hi there. What are you working on?</strong><p>Ask about your study routine, course topics, or exam preparation.</p></div></div>
+      <div className="assistant-welcome-message"><span className="assistant-message-mark" aria-hidden="true">D</span><div><strong>Hi there. What are you working on?</strong><p>Ask about your study routine, course topics, or exam preparation.</p></div></div>
       {draft && <div className="assistant-draft-message"><span className="assistant-draft-label">YOUR DRAFT</span><p>{draft}</p><span className="assistant-unsent-note">Not sent: the learning assistant is not connected.</span></div>}
       <div className="assistant-suggestions" aria-label="Suggested prompts">{suggestions.map((suggestion) => <button type="button" key={suggestion} onClick={() => { setMessage(suggestion); setDraft(""); }}>{suggestion}<span aria-hidden="true">+</span></button>)}</div>
     </div>

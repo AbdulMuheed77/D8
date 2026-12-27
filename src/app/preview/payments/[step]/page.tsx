@@ -36,7 +36,7 @@ async function PaymentFlowContent({ params }: { params: Promise<{ step: string }
   const isAdmin = step === "cash-receipt";
 
   return <main className="payment-flow-page">
-    <header className="payment-flow-header"><Link href={isAdmin ? "/admin" : "/app/payments"} className="catalog-brand"><span className="brand-mark">Q</span> QalamGah</Link><span>{current.group}</span><Link href={isAdmin ? "/admin/receipts" : "/app/payments"}>Exit preview <span aria-hidden="true">&gt;</span></Link></header>
+    <header className="payment-flow-header"><Link href={isAdmin ? "/admin" : "/app/payments"} className="catalog-brand"><span className="brand-mark">D</span> D8 Institute</Link><span>{current.group}</span><Link href={isAdmin ? "/admin/receipts" : "/app/payments"}>Exit preview <span aria-hidden="true">&gt;</span></Link></header>
     <div className="payment-flow-width">
       <div className="payment-flow-progress"><span>PAYMENT JOURNEY PREVIEW</span><span>{index + 1} of {paymentScreens.length}</span><div><i style={{ width: `${((index + 1) / paymentScreens.length) * 100}%` }}/></div></div>
       <div className="payment-flow-banner"><span aria-hidden="true">i</span><p><strong>Sample preview only</strong> — no payment, receipt, or upload is recorded. Fees and provider details have not been confirmed.</p></div>

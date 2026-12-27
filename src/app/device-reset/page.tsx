@@ -6,7 +6,7 @@ import DeviceResetForm from "./device-reset-form";
 export const instant = false;
 
 export default async function DeviceResetPage() {
-  if (!hasSupabaseConfig()) return <main className="auth-page"><section className="auth-card solid-panel"><h1 className="section-title">Device reset needs a connected account</h1><p className="text-muted">Connect the QalamGah Supabase project to request a reset.</p></section></main>;
+  if (!hasSupabaseConfig()) return <main className="auth-page"><section className="auth-card solid-panel"><h1 className="section-title">Device reset needs a connected account</h1><p className="text-muted">Connect the D8 Institute Supabase project to request a reset.</p></section></main>;
   const supabase = await createServerSupabaseClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/sign-in");

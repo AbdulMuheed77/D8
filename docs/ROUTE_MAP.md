@@ -17,7 +17,7 @@ Implemented UI screens: public routes `/`, `/courses` (local search and subject 
 
 Implemented in Phase 2 so far: `/sign-in`, `/sign-in/code`, `/staff/sign-in`, `/staff/sign-in/code`, `/onboarding`, `/waiting`, `/device-reset`, `/session-moved`, `/paused`, `/no-permission`, `/auth/callback`, `/api/session/register`, plus Next.js `proxy.ts` access gates. Most portal routes remain to be built.
 
-Common missing/error routes to add: `404`, server error, offline, maintenance, and no-permission. Route handlers and server actions are not implemented yet.
+Common missing/error routes still to design and implement: branded `404`, server error, offline, and maintenance. Next.js currently provides its default not-found response; `/no-permission` is implemented. The auth callback, session registration API, and onboarding server action are implemented; feature-specific handlers for later phases remain outstanding.
 
 Implemented student portal previews: /app/announcements, /app/courses, /app/courses/[slug], /app/learn/sample-lecture, /app/exams and local practice flow, /app/certificates, and /app/payments.
 

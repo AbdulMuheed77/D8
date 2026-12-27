@@ -4,7 +4,7 @@
   // https://supabase.com/docs/guides/local-development/cli/config
   // A string used to distinguish different Supabase projects on the same host. Defaults to the
   // working directory name when running `supabase init`.
-  "project_id": "qalamgah-academy",
+  "project_id": "d8-institute",
 
   "api": {
     "enabled": true,
@@ -284,11 +284,11 @@
 
       "template": {
         "confirmation": {
-          "subject": "Your QalamGah sign-in code",
+          "subject": "Your D8 Institute sign-in code",
           "content_path": "./supabase/templates/confirmation.html"
         },
         "magic_link": {
-          "subject": "Your QalamGah sign-in code",
+          "subject": "Your D8 Institute sign-in code",
           "content_path": "./supabase/templates/magic_link.html"
         }
       },

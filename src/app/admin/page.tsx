@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { PortalIcon } from "@/components/portal-icon";
 import { requireActiveAdmin } from "@/lib/auth/guards";
 
@@ -18,7 +18,7 @@ export default async function AdminDashboardPage() {
   if (configured) await requireActiveAdmin();
 
   return <main className="admin-dashboard teacher-dashboard">
-    <aside className="teacher-sidebar"><Link href="/" className="student-brand"><span className="brand-mark">Q</span><span>QalamGah<small>Administration</small></span></Link><p className="student-nav-label">ADMINISTRATION</p><nav aria-label="Admin navigation"><Link className="student-nav-active" href="/admin"><PortalIcon name="overview"/>Overview</Link><Link href="/admin/courses"><PortalIcon name="courses"/>Courses</Link><Link href="/admin/students"><PortalIcon name="profile"/>Students</Link><Link href="/admin/payments"><PortalIcon name="payments"/>Payments</Link><Link href="/admin/receipts"><PortalIcon name="certificates"/>Receipts</Link><Link href="/admin/exams"><PortalIcon name="exams"/>Exams</Link></nav><div className="sidebar-profile"><span className="student-avatar">A</span><span><strong>Admin preview</strong><small>Demo workspace</small></span></div></aside>
+    <aside className="teacher-sidebar"><Link href="/" className="student-brand"><span className="brand-mark">D</span><span>D8 Institute<small>Administration</small></span></Link><p className="student-nav-label">ADMINISTRATION</p><nav aria-label="Admin navigation"><Link className="student-nav-active" href="/admin"><PortalIcon name="overview"/>Overview</Link><Link href="/admin/courses"><PortalIcon name="courses"/>Courses</Link><Link href="/admin/students"><PortalIcon name="profile"/>Students</Link><Link href="/admin/payments"><PortalIcon name="payments"/>Payments</Link><Link href="/admin/receipts"><PortalIcon name="certificates"/>Receipts</Link><Link href="/admin/exams"><PortalIcon name="exams"/>Exams</Link></nav><div className="sidebar-profile"><span className="student-avatar">A</span><span><strong>Admin preview</strong><small>Demo workspace</small></span></div></aside>
     <section className="teacher-main"><header className="student-topbar"><div className="student-breadcrumb">Admin workspace <span>/</span> Overview</div><Link className="student-public-link" href="/courses">View public catalogue <span aria-hidden="true">&gt;</span></Link></header><div className="admin-content">
       <div className="student-preview-banner"><span aria-hidden="true">i</span><p><strong>UI preview</strong> - admin records and management actions are not connected. No student or payment data is shown.</p></div>
       <section className="admin-welcome"><div><p className="home-eyebrow">ACADEMY OPERATIONS</p><h1>Administration overview.</h1><p>Manage academy records and review platform activity from one workspace.</p></div><span className="admin-welcome-mark"><PortalIcon name="overview"/></span></section>

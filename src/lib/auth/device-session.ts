@@ -17,7 +17,7 @@ function describeDevice(userAgent: string) {
 
 export async function registerDeviceSession(request: NextRequest, userId: string, authSessionId: string) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const serviceKey = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) throw new Error("Device sessions need the server-side Supabase service key.");
 
   const deviceToken = request.cookies.get("qg-device")?.value ?? randomBytes(32).toString("base64url");

@@ -8,7 +8,7 @@ export default async function StudentProfilePage() {
 
   return <main className="student-dashboard">
     <aside className="student-sidebar">
-      <Link href="/" className="student-brand"><span className="brand-mark">Q</span><span>QalamGah<small>Student portal</small></span></Link>
+      <Link href="/" className="student-brand"><span className="brand-mark">D</span><span>D8 Institute<small>Student portal</small></span></Link>
       <p className="student-nav-label">LEARNING SPACE</p>
       <nav aria-label="Student navigation">
         <Link href="/app"><PortalIcon name="overview"/>Overview</Link>

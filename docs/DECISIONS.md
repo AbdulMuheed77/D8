@@ -1,5 +1,7 @@
 # Decisions
 
+- **Product name:** D8 Institute. Product-facing UI, metadata, email templates, and local demo labels use this name. The local workspace folder remains `qalamgah-academy` so existing IDE paths and Git checkout stay intact; original Stitch screen identifiers remain as source references.
+
 - **Framework:** Next.js App Router, strict TypeScript, Tailwind CSS 4, generated with the current `create-next-app` CLI. This matches the requested stack while keeping the app in a single workspace project.
 - **Project location:** The runnable app is in `qalamgah-academy/`; the original screen export stays at the workspace root as a reference.
 - **Phase 1 preview:** `/dev/ui` is a design-system gallery. It demonstrates light, night, and Urdu typography plus reusable button, chip, input, status, card, and token styles. The gallery is a development preview, not academy functionality.
@@ -12,4 +14,4 @@
 - **Roles:** Store `student`, `teacher`, `admin`, and `owner` in `profiles.role`. New auth users always start as pending students. Staff roles can only be claimed from a database invitation matching the verified auth email. No browser signup accepts a role field.
 - **Local Supabase:** Use CLI 3.8.0 with `config.jsonc`. The CLI reports valid configuration. Local OTP templates send a six-digit token to both new and existing users.
 - **Demo identities:** Use test accounts only on localhost; the seed script refuses non-local hosts and production mode. Production owner bootstrap is a trusted one-time operator action, not a public signup flow.
-- **Hosted project:** The connected `kpBook` project is unrelated/unconfirmed and remains untouched. This app has no configured QalamGah project.
+- **Hosted project:** The connected `kpBook` project is unrelated/unconfirmed and remains untouched. This app has no configured D8 Institute project.

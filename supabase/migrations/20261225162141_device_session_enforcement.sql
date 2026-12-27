@@ -195,7 +195,7 @@ $$;
 revoke all on function app_private.is_current_app_session() from public, anon;
 grant execute on function app_private.is_current_app_session() to authenticated, service_role;
 
--- This privileged RPC is callable only with the server-held service role key.
+-- This privileged RPC is callable only with the server-held secret key.
 -- The app server first verifies the Supabase user and derives both cookie hashes.
 create function public.register_device_session(
   p_user_id uuid,

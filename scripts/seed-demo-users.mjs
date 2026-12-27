@@ -1,9 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const serviceKey = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (process.env.NODE_ENV === "production") throw new Error("Demo user seeding is disabled in production.");
-if (!url || !serviceKey) throw new Error("Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local.");
+if (!url || !serviceKey) throw new Error("Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY in .env.local.");
 const parsedUrl = new URL(url);
 if (!["localhost", "127.0.0.1", "::1"].includes(parsedUrl.hostname)) throw new Error("Demo users can only be seeded into a localhost Supabase project.");
 
@@ -16,7 +16,7 @@ const accounts = [
   { email: "demo.admin@example.test", name: "Demo Admin", role: "admin", status: "active" },
   { email: "demo.owner@example.test", name: "Demo Owner", role: "owner", status: "active" },
 ];
-const password = "QalamGahLocal!2026";
+const password = "D8InstituteLocal!2026";
 const { data: listed, error: listError } = await supabase.auth.admin.listUsers({ page: 1, perPage: 1000 });
 if (listError) throw listError;
 
@@ -45,4 +45,4 @@ for (const account of accounts) {
   console.log(`Seeded ${account.role} (${account.status}): ${account.email}`);
 }
 
-console.log("Local-only demo accounts are ready. Shared password: QalamGahLocal!2026");
+console.log("Local-only demo accounts are ready. Shared password: D8InstituteLocal!2026");

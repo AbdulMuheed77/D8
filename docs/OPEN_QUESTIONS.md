@@ -6,7 +6,7 @@ These values were blank in the supplied brief. Build settings as editable values
 |---|---|---|
 | Domain | No public domain configured | Confirm domain and DNS owner |
 | First admin email | No production admin seeded | Provide owner email for invitation |
-| QalamGah Supabase project | No academy project identified; connected `kpBook` was left untouched | Provide/create the correct project and its URL/publishable key |
+| D8 Institute Supabase project | Project created in West EU (Ireland); dashboard labels `main` as Production. No migrations applied yet. The unrelated `kpBook` project remains untouched. | Add URL and API keys to local `.env.local`; keep the secret key private |
 | Owner bootstrap | No confirmed owner email or trusted bootstrap identity | Confirm who should receive the one-time owner role |
 | Logo | Use text wordmark until supplied | Provide approved logo and usage variants |
 | Phone / WhatsApp | No contact destination configured | Provide business number and WhatsApp preference |

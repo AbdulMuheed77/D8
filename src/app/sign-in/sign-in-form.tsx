@@ -35,7 +35,7 @@ export default function SignInForm({ configured, staffMode = false, initialMessa
   }
 
   return <div className="auth-form-wrap">
-    {!configured && <div className="setup-notice" role="status"><strong>Sign-in is not configured yet.</strong><span>Add the QalamGah Supabase URL and publishable key to `.env.local`, then enable email OTP and Google sign-in in that project.</span></div>}
+    {!configured && <div className="setup-notice" role="status"><strong>Sign-in is not configured yet.</strong><span>Add the D8 Institute Supabase URL and publishable key to `.env.local`, then enable email OTP and Google sign-in in that project.</span></div>}
     <form onSubmit={requestCode} className="auth-form">
       <label className="field-label" htmlFor="email">Email address</label>
       <input className="text-field" id="email" name="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} disabled={!configured || busy} />

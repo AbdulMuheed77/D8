@@ -51,13 +51,13 @@ Phase 3 — public website and course discovery screens (UI-first; service conne
 - `npm run build`: pass.
 - `npm run audit:ui`: pass for 12 routes and 9 internal destinations against the production build.
 - `npm run test:db`: not run. `supabase start` could not connect to Docker Desktop's Linux engine because it is not running.
-- The only connected hosted Supabase project is named `kpBook`; it is not confirmed as QalamGah and was left untouched. No QalamGah URL or keys are configured.
-- The database migration is not applied or SQL-tested yet. Auth flows show a clear setup state without keys. Google provider credentials and hosted OTP templates still need a QalamGah project.
-- Database SQL and pgTAP assertions cover device registration privileges, but database execution and runtime auth behavior remain unverified until Docker and a QalamGah Supabase configuration are available.
+- A D8 Institute hosted Supabase project has been created in West EU (Ireland); its `main` branch is labelled Production. The unrelated `kpBook` project remains untouched. No app keys are configured locally.
+- The database migration is not applied or SQL-tested yet. Auth flows show a clear setup state without keys. Google provider credentials and hosted OTP templates still need configuration.
+- Database SQL and pgTAP assertions cover device registration privileges, but database execution and runtime auth behavior remain unverified until Docker and a D8 Institute Supabase configuration are available.
 
 ## Remaining Phase 2 work
 
-1. Run local Supabase with Docker, apply/reset migrations, fix SQL errors, run pgTAP, and seed/test demo accounts.
+1. Configure local `.env.local` without sharing secrets, run local Supabase with Docker, apply/reset migrations, fix SQL errors, run pgTAP, and seed/test demo accounts.
 2. Exercise email OTP and Google sign-in against configured local/provider settings, then run the expanded pgTAP suite and localhost-only demo seed.
 3. Re-run the interaction inventory with runtime-auth verification status after those services are connected.
 
