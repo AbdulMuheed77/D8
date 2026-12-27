@@ -61,9 +61,9 @@ export default function CodeForm({ email, configured, staffMode = false }: { ema
   return <div className="auth-form-wrap">
     {!configured && <div className="setup-notice" role="status">Supabase email sign-in is unavailable until project settings are added.</div>}
     <form onSubmit={submit} className="auth-form">
-      <label className="field-label" htmlFor="code">6-digit code</label>
-      <input className="text-field code-field" id="code" name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))} disabled={!configured || busy} />
-      <button className="button-primary" type="submit" disabled={!configured || busy || code.length !== 6}>{busy ? "Checking…" : "Verify and continue"}</button>
+      <label className="field-label" htmlFor="code">Verification code</label>
+      <input className="text-field code-field" id="code" name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6,10}" minLength={6} maxLength={10} required value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 10))} disabled={!configured || busy} />
+      <button className="button-primary" type="submit" disabled={!configured || busy || code.length < 6}>{busy ? "Checking…" : "Verify and continue"}</button>
     </form>
     <button className="button-secondary mt-3 w-full" type="button" onClick={resend} disabled={!configured || busy || !email || resendWait > 0}>{resendWait > 0 ? `Send a new code in ${resendWait}s` : "Send a new code"}</button>
     {message && <p className="form-message" role="status">{message}</p>}

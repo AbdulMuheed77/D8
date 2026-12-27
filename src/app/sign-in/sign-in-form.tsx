@@ -39,7 +39,7 @@ export default function SignInForm({ configured, staffMode = false, initialMessa
     <form onSubmit={requestCode} className="auth-form">
       <label className="field-label" htmlFor="email">Email address</label>
       <input className="text-field" id="email" name="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} disabled={!configured || busy} />
-      <button className="button-primary" type="submit" disabled={!configured || busy}>{busy ? "Sending…" : "Email me a 6-digit code"}</button>
+      <button className="button-primary" type="submit" disabled={!configured || busy}>{busy ? "Sending…" : "Email me a verification code"}</button>
     </form>
     <div className="auth-divider"><span>or</span></div>
     <button className="button-secondary w-full" type="button" onClick={googleSignIn} disabled={!configured || busy}>Continue with Google</button>

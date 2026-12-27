@@ -8,7 +8,7 @@ export default async function EnterCodePage({ searchParams }: { searchParams: Pr
     <span className="bookmark-ribbon" aria-hidden="true" />
     <p className="eyebrow">Email verification</p>
     <h1 className="section-title">Enter your code</h1>
-    <p className="text-muted">Enter the 6-digit code sent to {email || "your email"}.</p>
+    <p className="text-muted">Enter the one-time code sent to {email || "your email"}.</p>
     <CodeForm email={email} configured={Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)} />
   </section></main>;
 }
