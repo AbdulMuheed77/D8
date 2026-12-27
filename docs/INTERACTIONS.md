@@ -1067,3 +1067,10 @@ Phase 0 inventory from all supplied `code.html` files. Rows describe visible con
 | `app_profile` | contact fields | Save name, WhatsApp, city, and learning mode | `saveProfileAction` | active student | Saved confirmation and refreshed profile | Validation or retryable save error | in progress | `student_profile_save_e2e` |
 | `app_profile` | registered device list | Show only the signed-in student's safe device metadata | `/app/profile` | active student | Current registered slots | Empty or retryable data state | in progress | `student_profile_devices_e2e` |
 | `app_profile` | sign-out | End the current auth session and clear its app-session cookie | `signOutStudentAction` | active student | Redirect to sign-in | Retryable auth error | in progress | `student_signout_e2e` |
+
+| Screen | Element | Expected behaviour | Route or action | Who | Success feedback | Failure feedback | Status | Test name |
+|---|---|---|---|---|---|---|---|---|
+| `admin_students` | search and status filters | Filter protected student profile records | `/admin/students` | admin / owner | Matching account list | Empty filter state | in progress | `admin_student_filter_e2e` |
+| `admin_student_detail` | account status and reason | Call the audited status-review RPC | `reviewStudentAction` | admin / owner | Saved status and audit entry | Validation or permission error | in progress | `admin_student_review_e2e` |
+| `admin_student_detail` | open device reset decision | Approve or reject request through protected RPC | `reviewDeviceResetAction` | admin / owner | Decision saved; approval revokes matching device session | Already reviewed or permission error | in progress | `admin_device_reset_review_e2e` |
+| `admin_settings` | create staff invite | Create owner-authorized teacher/admin invite with expiry | `createStaffInviteAction` | owner | Invite appears in history | Validation, duplicate, or permission error | in progress | `owner_staff_invite_e2e` |

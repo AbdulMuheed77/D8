@@ -54,6 +54,8 @@ Implemented five more admin screens: exam details, question import, exam results
 
 Implemented five more screens: /admin/reports, /admin/settings, /verify/[code], /teachers/[slug], and the global not-found page.
 
+Connected live operational routes: `/contact`, `/admin/leads`, `/app/announcements`, `/admin/announcements`, `/app/feedback`, `/admin/feedback`, `/app/profile`, `/admin/students`, `/admin/students/[id]`, and owner-only staff invitations in `/admin/settings`. Finance, assessment, course content, and lesson playback remain previews until their data and owner-approved settings are defined.
+
 | Payment journey previews | /preview/payments/transfer, /preview/payments/upload, /preview/payments/review, /preview/payments/receipt, /preview/payments/cash-receipt |
 
 | Learning and player previews | /preview/learning/assistant-chat, /preview/learning/assistant-floating, /preview/learning/assistant-no-answer, /preview/learning/lesson-cinema, /preview/learning/lesson-hidden |
