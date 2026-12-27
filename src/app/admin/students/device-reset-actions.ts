@@ -11,14 +11,14 @@ export async function reviewDeviceResetAction(_previous: DeviceResetReviewState,
   const parsed = schema.safeParse({ requestId: formData.get("requestId"), status: formData.get("status"), reviewNote: formData.get("reviewNote") ?? "" });
   if (!parsed.success) return { status: "error", message: parsed.error.issues[0]?.message ?? "Review this decision." };
   try {
-    const { supabase, user } = await requireActiveAdmin();
-    const { data, error } = await supabase.from("device_reset_requests").update({
-      status: parsed.data.status,
-      reviewed_by: user.id,
-      reviewed_at: new Date().toISOString(),
-      review_note: parsed.data.reviewNote || null,
-    }).eq("id", parsed.data.requestId).eq("status", "open").select("id, user_id").maybeSingle();
+    const { supabase } = await requireActiveAdmin();
+    const { data, error } = await supabase.rpc("review_device_reset_request", {
+      p_request_id: parsed.data.requestId,
+      p_status: parsed.data.status,
+      p_note: parsed.data.reviewNote || null,
+    });
     if (error || !data) return { status: "error", message: "This request may already be reviewed or you may not have access." };
+    revalidatePath("/admin/students");
     revalidatePath(`/admin/students/${data.user_id}`);
     return { status: "saved", message: "Device reset request reviewed." };
   } catch {
