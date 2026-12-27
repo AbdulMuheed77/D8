@@ -4,6 +4,8 @@ import { PortalIcon } from "@/components/portal-icon";
 import { AdminWorkspaceShell } from "@/components/admin-workspace-shell";
 import { requireActiveAdmin } from "@/lib/auth/guards";
 
+export const instant = false;
+
 export default function AdminExamResultsPage({ params }: { params: Promise<{ id: string }> }) {
   return <Suspense fallback={<div className="admin-section-loading">Loading exam results...</div>}><AdminExamResultsContent params={params}/></Suspense>;
 }

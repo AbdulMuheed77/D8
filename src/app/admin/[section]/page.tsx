@@ -16,6 +16,8 @@ export function generateStaticParams() {
   return Object.keys(screens).map((section) => ({ section }));
 }
 
+export const instant = false;
+
 export default function AdminSectionPage({ params }: { params: Promise<{ section: string }> }) {
   return <Suspense fallback={<div className="admin-section-loading">Loading admin workspace...</div>}><AdminSectionContent params={params}/></Suspense>;
 }

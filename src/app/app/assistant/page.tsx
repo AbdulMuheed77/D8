@@ -3,6 +3,8 @@ import { PortalIcon } from "@/components/portal-icon";
 import { requireActiveStudent } from "@/lib/auth/guards";
 import { AssistantPanel } from "./assistant-panel";
 
+export const instant = false;
+
 export default async function StudentAssistantPage() {
   const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   if (configured) await requireActiveStudent();

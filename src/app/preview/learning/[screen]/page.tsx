@@ -16,6 +16,8 @@ export function generateStaticParams() {
   return learningScreens.map(({ slug }) => ({ screen: slug }));
 }
 
+export const instant = false;
+
 export default function LearningPreviewPage({ params }: { params: Promise<{ screen: string }> }) {
   return <Suspense fallback={<main className="learning-preview-loading">Loading learning screen...</main>}><LearningPreviewContent params={params}/></Suspense>;
 }

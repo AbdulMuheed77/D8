@@ -11,6 +11,8 @@ const sections = [
   { label: "Terms and refund information", href: "/terms", icon: "certificates" as const },
 ];
 
+export const instant = false;
+
 export default async function AdminWebsitePage() {
   const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   if (configured) await requireActiveAdmin();

@@ -14,6 +14,8 @@ export function generateStaticParams() {
   return themes.map(({ slug }) => ({ screen: slug }));
 }
 
+export const instant = false;
+
 export default function NightPreviewPage({ params }: { params: Promise<{ screen: string }> }) {
   return <Suspense fallback={<main className="night-preview-loading">Loading night mode...</main>}><NightPreviewContent params={params}/></Suspense>;
 }

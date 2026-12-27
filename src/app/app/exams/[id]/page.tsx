@@ -8,6 +8,8 @@ export function generateStaticParams() {
   return [{ id: "sample-exam" }];
 }
 
+export const instant = false;
+
 export default function ExamDetailsPage({ params }: { params: Promise<{ id: string }> }) {
   return <Suspense fallback={<div className="student-loading">Loading exam details...</div>}>
     {params.then(({ id }) => <ExamDetailsContent id={id}/>) }

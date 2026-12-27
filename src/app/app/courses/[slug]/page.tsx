@@ -10,6 +10,8 @@ export function generateStaticParams() {
   return courses.map(course => ({ slug: course.slug }));
 }
 
+export const instant = false;
+
 export default function StudentCoursePathPage({ params }: { params: Promise<{ slug: string }> }) {
   return <Suspense fallback={<div className="student-loading">Loading course path...</div>}>
     {params.then(({ slug }) => <StudentCoursePathContent slug={slug} />)}

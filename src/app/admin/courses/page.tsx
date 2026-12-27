@@ -3,6 +3,8 @@ import { PortalIcon } from "@/components/portal-icon";
 import { requireActiveAdmin } from "@/lib/auth/guards";
 import { AdminCourseTable } from "./course-table";
 
+export const instant = false;
+
 export default async function AdminCoursesPage() {
   const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   if (configured) await requireActiveAdmin();

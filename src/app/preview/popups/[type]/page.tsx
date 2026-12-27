@@ -9,6 +9,8 @@ export function generateStaticParams() {
   return popupPreviews.map((popup) => ({ type: popup.slug }));
 }
 
+export const instant = false;
+
 export default function PopupPreviewPage({ params }: { params: Promise<{ type: string }> }) {
   return <Suspense fallback={<div className="popup-preview-loading">Loading message preview...</div>}><PopupPreviewContent params={params}/></Suspense>;
 }

@@ -8,6 +8,8 @@ const examples = [
   { type: "Academy", title: "Welcome to your learning space", body: "Academy notices and student support information will be shared here when the announcement service is available.", mark: "03" },
 ];
 
+export const instant = false;
+
 export default async function StudentAnnouncementsPage() {
   const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   if (configured) await requireActiveStudent();

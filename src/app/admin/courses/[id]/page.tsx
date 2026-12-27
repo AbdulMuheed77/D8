@@ -9,6 +9,8 @@ export function generateStaticParams() {
   return courses.map((course) => ({ id: course.slug }));
 }
 
+export const instant = false;
+
 export default function AdminCourseDetailsPage({ params }: { params: Promise<{ id: string }> }) {
   return <Suspense fallback={<div className="admin-course-loading">Loading course preview...</div>}><AdminCourseContent params={params}/></Suspense>;
 }

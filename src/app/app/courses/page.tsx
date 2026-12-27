@@ -4,6 +4,8 @@ import { requireActiveStudent } from "@/lib/auth/guards";
 import { PortalIcon } from "@/components/portal-icon";
 import { courses } from "@/lib/courses";
 
+export const instant = false;
+
 export default async function StudentCoursesPage() {
   const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   if (configured) await requireActiveStudent();

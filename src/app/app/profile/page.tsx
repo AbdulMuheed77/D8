@@ -2,6 +2,8 @@ import Link from "next/link";
 import { PortalIcon } from "@/components/portal-icon";
 import { requireActiveStudent } from "@/lib/auth/guards";
 
+export const instant = false;
+
 export default async function StudentProfilePage() {
   const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   if (configured) await requireActiveStudent();

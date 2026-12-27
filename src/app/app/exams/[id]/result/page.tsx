@@ -11,6 +11,8 @@ export function generateStaticParams() {
 
 type ResultSearch = Promise<{ score?: string | string[]; total?: string | string[] }>;
 
+export const instant = false;
+
 export default function ExamResultPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: ResultSearch }) {
   return <Suspense fallback={<div className="student-loading">Loading practice result...</div>}>
     {Promise.all([params, searchParams]).then(([{ id }, query]) => <ExamResultContent id={id} query={query}/>) }

@@ -4,6 +4,8 @@ import { TeacherWorkspaceShell } from "@/components/teacher-workspace-shell";
 import { TeacherActionPreview } from "@/components/teacher-action-preview";
 import { requireActiveTeacher } from "@/lib/auth/guards";
 
+export const instant = false;
+
 export default async function NewTeacherLecturePage() {
   const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   if (configured) await requireActiveTeacher();

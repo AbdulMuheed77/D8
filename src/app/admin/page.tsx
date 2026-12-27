@@ -13,6 +13,8 @@ const areas = [
   { icon: "payments" as const, title: "Settings", detail: "Review team and academy preferences.", status: "Settings not connected", href: "/admin/settings" },
 ];
 
+export const instant = false;
+
 export default async function AdminDashboardPage() {
   const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   if (configured) await requireActiveAdmin();

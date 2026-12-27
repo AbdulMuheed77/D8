@@ -8,6 +8,8 @@ export function generateStaticParams() {
   return [{ lectureId: "sample-lecture" }];
 }
 
+export const instant = false;
+
 export default function LessonPlayerPage({ params }: { params: Promise<{ lectureId: string }> }) {
   return <Suspense fallback={<div className="student-loading">Loading lesson...</div>}>
     {params.then(({ lectureId }) => <LessonPlayerContent lectureId={lectureId} />)}

@@ -16,6 +16,8 @@ export function generateStaticParams() {
   return paymentScreens.map(({ slug }) => ({ step: slug }));
 }
 
+export const instant = false;
+
 export default function PaymentFlowPreviewPage({ params }: { params: Promise<{ step: string }> }) {
   return <Suspense fallback={<main className="payment-flow-loading">Loading payment preview...</main>}><PaymentFlowContent params={params}/></Suspense>;
 }

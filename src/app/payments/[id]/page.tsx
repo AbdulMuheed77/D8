@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import { PortalIcon } from "@/components/portal-icon";
 import { requireActiveStudent } from "@/lib/auth/guards";
 
+export const instant = false;
+
 export default function PaymentDetailsPage({ params }: { params: Promise<{ id: string }> }) {
   return <Suspense fallback={<main className="payment-detail-loading">Loading payment details...</main>}><PaymentDetailsContent params={params}/></Suspense>;
 }

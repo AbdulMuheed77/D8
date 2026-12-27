@@ -4,6 +4,8 @@ import { AdminWorkspaceShell } from "@/components/admin-workspace-shell";
 import { AdminQuestionImportPreview } from "@/components/admin-question-import-preview";
 import { requireActiveAdmin } from "@/lib/auth/guards";
 
+export const instant = false;
+
 export default function AdminExamImportPage({ params }: { params: Promise<{ id: string }> }) {
   return <Suspense fallback={<div className="admin-section-loading">Loading question import...</div>}><AdminExamImportContent params={params}/></Suspense>;
 }

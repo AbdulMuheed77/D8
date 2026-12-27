@@ -16,6 +16,8 @@ export function generateStaticParams() {
   return Object.keys(screens).map((section) => ({ section }));
 }
 
+export const instant = false;
+
 export default function TeacherSectionPage({ params }: { params: Promise<{ section: string }> }) {
   return <Suspense fallback={<div className="teacher-route-loading">Loading teacher workspace...</div>}><TeacherSectionContent params={params}/></Suspense>;
 }

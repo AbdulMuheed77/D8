@@ -10,6 +10,8 @@ const settings = [
   { icon: "certificates" as const, title: "Policies and certificates", summary: "Terms, refunds, and certificate verification", status: "Review required" },
 ];
 
+export const instant = false;
+
 export default async function AdminSettingsPage() {
   const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   if (configured) await requireActiveAdmin();

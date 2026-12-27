@@ -14,6 +14,8 @@ const modules = [
   { name: "Learning assistant", short: "Assistant", icon: "assistant", href: "/app/assistant", available: true },
 ];
 
+export const instant = false;
+
 export default async function StudentDashboardPage() {
   const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   if (configured) await requireActiveStudent();
