@@ -123,4 +123,5 @@ Implemented the final five Stitch preview screens: student dashboard, admin over
 - Added admin student-status review using the existing database-authorized `review_student_account` RPC, including required reason and audit-log recording.
 - Pushed commit `cd848bb` to `master`; Vercel production deployment `dpl_DVMeiwrxUKv71oq5C7FySwzqx4PP` is Ready. Production contact page responds successfully. Protected routes return the sign-in redirect for unauthenticated requests as expected.
 - Added the next student-admin slice locally. Lint, typecheck, and production build pass. It includes account status review and approve/reject controls for open device-reset requests. It still needs a commit/deployment and signed-in E2E coverage once the owner account exists.
+- Connected owner-only staff invitations on `/admin/settings`, including role, expiry validation, invite history, and honest notice that email delivery needs separate Supabase configuration. The invite grant uses the existing owner-checked database RPC.
 - Next work is to connect other non-course, non-video modules and update this report as each vertical flow is tested.

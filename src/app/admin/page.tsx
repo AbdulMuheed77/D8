@@ -13,7 +13,7 @@ const areas = [
   { icon: "assistant" as const, title: "Learning assistant", detail: "Review assistant knowledge and conversations.", status: "Service not connected", href: "/admin/assistant" },
   { icon: "overview" as const, title: "Website content", detail: "Review public sections and message previews.", status: "Publishing not connected", href: "/admin/website" },
   { icon: "certificates" as const, title: "Reports", detail: "Review academy activity and export summaries.", status: "Live data not connected", href: "/admin/reports" },
-  { icon: "payments" as const, title: "Settings", detail: "Review team and academy preferences.", status: "Settings not connected", href: "/admin/settings" },
+  { icon: "payments" as const, title: "Settings", detail: "Manage staff invitations and review academy policies.", status: "Staff invites connected", href: "/admin/settings" },
 ];
 
 export const instant = false;
