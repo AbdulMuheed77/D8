@@ -3,6 +3,13 @@ import { createHash, createHmac, randomBytes } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import type { NextRequest } from "next/server";
 
+export class DeviceLimitError extends Error {
+  constructor() {
+    super("device_limit");
+    this.name = "DeviceLimitError";
+  }
+}
+
 function sha256(value: string) {
   return createHash("sha256").update(value).digest("hex");
 }
@@ -34,7 +41,13 @@ export async function registerDeviceSession(request: NextRequest, userId: string
     p_platform: device.platform,
     p_browser: device.browser,
   });
-  if (error) throw error;
+  if (error) {
+    const errorText = [error.message, error.details, error.hint, error.code]
+      .filter((value): value is string => typeof value === "string")
+      .join(" ");
+    if (/device_limit/i.test(errorText)) throw new DeviceLimitError();
+    throw new Error("Session registration failed.");
+  }
   return { deviceToken, sessionToken };
 }
 

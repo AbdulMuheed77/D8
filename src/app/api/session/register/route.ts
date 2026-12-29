@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { registerDeviceSession, writeDeviceSessionCookies } from "@/lib/auth/device-session";
+import { DeviceLimitError, registerDeviceSession, writeDeviceSessionCookies } from "@/lib/auth/device-session";
 
 export async function POST(request: NextRequest) {
   try {
@@ -15,8 +15,8 @@ export async function POST(request: NextRequest) {
     writeDeviceSessionCookies(response, tokens);
     return response;
   } catch (error) {
+    if (error instanceof DeviceLimitError) return NextResponse.json({ error: "device_limit" }, { status: 409 });
     const message = error instanceof Error ? error.message : "Session registration failed.";
-    if (/device_limit/i.test(message)) return NextResponse.json({ error: "device_limit" }, { status: 409 });
     console.error("Device session registration failed", { error: message });
     return NextResponse.json({ error: "A secure learning session could not be started." }, { status: 503 });
   }
