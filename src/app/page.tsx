@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getPublicAcademyProfile } from "@/lib/academy/public-profile";
 
 const tracks = [
   { title: "Full-Stack Web Foundations", detail: "Semantic HTML, responsive layouts, backend APIs, and practical projects.", teacher: "Hamza Qureshi", image: "/stitch/home/image_4.png", tags: ["Web development", "Online & campus"] },
@@ -16,11 +17,14 @@ const steps = [
   ["Show what you know", "Course completion and certificate details will be available in your student portal."],
 ];
 
-export default function HomePage() {
+export const instant = false;
+
+export default async function HomePage() {
+  const profile = await getPublicAcademyProfile();
   return (
     <main id="top" className="home-page">
-      <div className="home-contact"><span>D8 Institute</span><span>Learning with purpose, one step at a time</span></div>
-        <header className="home-header"><Link className="home-brand" href="#top"><span className="brand-mark" aria-hidden="true">D</span> D8 Institute</Link><nav aria-label="Main navigation"><Link href="/">Home</Link><Link href="/courses">Courses</Link><Link href="/about">About</Link><Link href="/teachers">Teachers</Link><Link href="/contact">Contact</Link><Link href="/faqs">FAQs</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/refund-policy">Refund policy</Link><Link href="/results">Results</Link><Link href="/verify">Verify certificate</Link></nav><Link className="home-signin" href="/sign-in">Sign in</Link></header>
+      <div className="home-contact"><span>{profile.academyName}</span><span>Learning with purpose, one step at a time</span></div>
+        <header className="home-header"><Link className="home-brand" href="#top"><span className="brand-mark" aria-hidden="true">D</span> {profile.academyName}</Link><nav aria-label="Main navigation"><Link href="/">Home</Link><Link href="/courses">Courses</Link><Link href="/about">About</Link><Link href="/teachers">Teachers</Link><Link href="/contact">Contact</Link><Link href="/faqs">FAQs</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/refund-policy">Refund policy</Link><Link href="/results">Results</Link><Link href="/verify">Verify certificate</Link></nav><Link className="home-signin" href="/sign-in">Sign in</Link></header>
 
       <section className="home-hero section-wrap">
         <div className="hero-copy"><p className="home-eyebrow">Learning that moves with you</p><h1>Learn it properly.<br/>Prove it on time.</h1><p className="hero-description">Build practical skills with clear lessons, guided practice, and a learning path designed to help you keep moving forward.</p><div className="hero-actions"><Link className="home-button primary" href="#courses">Explore courses <span aria-hidden="true">â†—</span></Link><Link className="home-button secondary" href="/sign-in">Student sign in</Link></div><p className="hero-note">Online learning and Lahore campus pathways</p></div>
@@ -36,7 +40,7 @@ export default function HomePage() {
       <section className="section-wrap steps-section" id="how-it-works"><div className="center-heading"><p className="home-eyebrow">A steady way forward</p><h2>How it works</h2><p>Six simple steps to get started and keep making progress.</p></div><div className="steps-grid">{steps.map(([title, detail], index) => <article className="step-card" key={title}><span className="step-number">0{index + 1}</span><h3>{title}</h3><p>{detail}</p></article>)}</div></section>
 
       <section className="home-cta"><div className="section-wrap cta-inner"><div><p className="home-eyebrow">Your next chapter starts here</p><h2>Ready to find your learning path?</h2><p>Explore the courses and choose a first step that feels right for you.</p></div><Link className="home-button light" href="#courses">Explore courses <span aria-hidden="true">â†—</span></Link></div></section>
-      <footer className="home-footer"><Link className="home-brand" href="#top"><span className="brand-mark" aria-hidden="true">D</span> D8 Institute</Link><span>Learn with purpose.</span><Link href="/sign-in">Student sign in</Link></footer>
+      <footer className="home-footer"><Link className="home-brand" href="#top"><span className="brand-mark" aria-hidden="true">D</span> {profile.academyName}</Link><span>Learn with purpose.</span><Link href="/sign-in">Student sign in</Link></footer>
     </main>
   );
 }
