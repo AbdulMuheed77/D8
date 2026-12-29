@@ -2,9 +2,17 @@
 
 ## Production verification update — 29 Dec 2026
 
+## Course enrolment and protected video delivery — 29 Dec 2026
+
+- Added production course, chapter, lesson, and enrolment tables with row-level security. Admins can create/publish courses, structure lessons, and review requests. Students request access through a guarded RPC. Paid activation requires a verified PKR receipt covering the listed course price.
+- Connected public catalogue, student course pages, admin course builder, and lesson pages to Supabase. The migration and follow-up policy hardening are applied to D8 Institute. A rollback-only production exercise verified request creation, admin activation, denied direct student writes, and protected lesson visibility before and after approval.
+- Added an optional Cloudflare Stream server adapter for private direct upload, encoding status, and signed playback links issued only after active-session and enrolment checks. The player link expires after one hour. This token is a bearer URL during its lifetime and is not individually bound to the app session.
+- Production has no course, chapter, lesson, enrolment, or video rows yet. No provider credentials or approved video asset were available, so the code and database path are ready but real provider upload/playback has not been exercised or enabled.
+- Local lint, typecheck, and optimized build pass. The pgTAP suite is added but has not been run because Docker is unavailable. The browser smoke audit still needs a fresh run after this implementation.
+
 - A repeat production OTP test exposed an error-mapping gap: the database correctly rejected a second active laptop session, while Supabase's RPC details were being collapsed into a generic server error. The session registration layer now preserves this specific device-limit condition so the API returns the existing 409/device-reset path. The security limit is unchanged. The post-fix login retest hit an expired OTP, so live device-reset routing remains unverified. One authorized temporary student profile remains pending and un-onboarded. No exam-question or result test rows have been written.
 
-- The D8 Institute hosted project is `befpqvnocgwhioiknemk` in West EU (Ireland). Sixteen migrations are recorded remotely. Hosted profiles currently contain one active owner and one pending, un-onboarded authorized temporary student account. The owner bootstrap is recorded in `audit_log`.
+- The D8 Institute hosted project is `befpqvnocgwhioiknemk` in West EU (Ireland). Eighteen migrations are recorded remotely. Hosted profiles currently contain one active owner and one pending, un-onboarded authorized temporary student account. The owner bootstrap is recorded in `audit_log`.
 - Signed-in production browser checks confirmed the owner can open `/admin`, the student directory, leads, announcements, feedback, and settings. Empty required announcement and staff-invitation forms block submission with browser validation. No test records were written to production.
 - The owner identity is not treated as a student. `/app` remains student-only and redirects the owner to `/no-permission`; a separate student account is needed to verify student-only journeys.
 - Added `/admin/activity`, a protected latest-100 audit viewer with search across its loaded records, and `/admin/reports`, which calculates live totals for currently connected tables. Course, exam, and payment metrics remain explicitly unavailable.
@@ -24,7 +32,7 @@
 
 ## Current phase
 
-Phase 4 and Phase 6 — payment and assessment connections are in progress. Course/video content remains intentionally deferred.
+Phase 3, Phase 4, and Phase 6 — course enrolment and protected video delivery are connected in code and database. Payment checkout, video-provider credentials and content, assessment authoring, and several authenticated journeys remain unfinished.
 
 ## Phase 0 and Phase 1 complete
 

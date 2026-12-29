@@ -24,12 +24,18 @@ Local email OTP uses a six-digit code. The local `supabase/config.jsonc` sets bo
 
 ## Hosted D8 Institute project
 
-The owner created a D8 Institute project in West EU (Ireland). Supabase labels its `main` branch as Production, and no migrations have been applied yet. The unrelated `kpBook` project was left untouched. The local app still has no `.env.local` keys configured.
+The owner created a D8 Institute project in West EU (Ireland). Supabase labels its `main` branch as Production. The unrelated `kpBook` project was left untouched. The local app needs the D8 project URL and public key to run connected pages.
 
 Copy the Project URL, publishable key, and secret key from the D8 Institute dashboard into `.env.local` as `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SECRET_KEY`. Keep the secret key server-side; never prefix it with `NEXT_PUBLIC_` or put it in chat/source control. Test migrations locally before applying them to the hosted Production branch. The demo seed script refuses non-local URLs, so do not use it on the hosted project.
 
-The owner bootstrap email remains an open question. Do not grant an owner role from signup metadata. Bootstrap the confirmed owner once through a trusted database admin operation, then use the owner-only invite function for staff.
+Do not grant an owner role from signup metadata. The confirmed owner is already active. Use the owner-only invite function for additional staff.
 
 ## Later service integrations
 
-Payment, video, transactional email, and AI credentials remain unconfigured. Keep provider secrets in deployment environment variables and keep those adapters unavailable in production until a provider is selected and configured.
+Payment, transactional email, and AI credentials remain unconfigured. Keep provider secrets in deployment environment variables.
+
+### Protected lesson video
+
+Course, chapter, lecture, and enrolment records use the D8 Supabase database. Video uploads and playback remain unavailable until D8 selects a provider and supplies its account credentials. The optional Cloudflare Stream adapter reads `VIDEO_PROVIDER=cloudflare_stream`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_STREAM_API_TOKEN`, and `CLOUDFLARE_STREAM_CUSTOMER_CODE` only on the server. Never use the API token in a `NEXT_PUBLIC_` variable or commit it to source control.
+
+The current direct upload UI supports one-shot video uploads up to 200 MB. Larger files and unreliable connections need the resumable tus upload flow. Cloudflare direct uploads reserve storage based on their declared maximum duration, so choose that limit in line with the account's storage and billing settings. The app checks the provider's processing state and only asks for signed playback for an active enrolled student or an explicitly marked preview lesson.

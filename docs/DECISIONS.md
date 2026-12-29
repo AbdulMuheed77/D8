@@ -8,6 +8,7 @@
 - **Component source:** The export's design-system document references sticker sheets that were not included. Phase 1 establishes equivalent primitives from the supplied tokens rather than assuming those files exist.
 - **Data and demo content:** No people, reviews, course statistics, certificates, or payments are represented as live data until a database is connected. Phase 0/1 screens are design-system examples only.
 - **Unknown service choices:** Keep gateway, video, email, and AI behind adapters and environment variables. Do not select a paid vendor until owner credentials and commercial requirements are available.
+- **Course/video boundary:** Course and enrolment records live in D8 Supabase. A Cloudflare Stream adapter is available only when explicitly enabled with server-side credentials. No video vendor, account, price, or lesson asset is assumed by the schema or seeded into production.
 - **Locale:** Store UTC timestamps and display in `Asia/Karachi`; default address, owner contact, and payment accounts remain editable settings. Missing owner-provided values are captured in `OPEN_QUESTIONS.md`.
 - **Accessibility and motion:** Keep visible focus, labels, reduced-motion CSS, and readable solid surfaces as shared defaults.
 - **Supabase SDK:** Pin `@supabase/ssr` 0.12.7 and `@supabase/supabase-js` 2.121.0 after checking the current Supabase SSR guide. Use cookie-based SSR clients and `getUser()` for protected requests; never authorize from editable user metadata.
