@@ -9,14 +9,18 @@ export const instant = false;
 export default async function StudentExamsPage() {
   const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   const context = configured ? await requireActiveStudent() : null;
-  const [{ data: examRows, error: examError }, { data: resultRows, error: resultError }] = context
+  const [{ data: assignmentRows, error: assignmentError }, { data: resultRows, error: resultError }] = context
     ? await Promise.all([
-      context.supabase.from("academy_exams").select("id, title, description, schedule_note, total_marks, status, updated_at")
-        .in("status", ["scheduled", "completed"]).order("updated_at", { ascending: false }).limit(200),
+      context.supabase.from("academy_exam_assignments").select("exam_id").eq("student_id", context.user.id).limit(200),
       context.supabase.from("academy_exam_results").select("id, exam_id, score, status, remarks")
         .eq("student_id", context.user.id).eq("status", "published").limit(200),
     ])
     : [{ data: null, error: null }, { data: null, error: null }];
+  const accessIds = [...new Set([...(assignmentRows ?? []).map((assignment) => assignment.exam_id), ...(resultRows ?? []).map((result) => result.exam_id)])];
+  const { data: examRows, error: examError } = context && accessIds.length
+    ? await context.supabase.from("academy_exams").select("id, title, description, schedule_note, total_marks, status, updated_at")
+      .in("id", accessIds).in("status", ["scheduled", "completed"]).order("updated_at", { ascending: false }).limit(200)
+    : { data: [], error: null };
   const exams = examRows ?? [];
   const resultsByExam = new Map((resultRows ?? []).map((result) => [result.exam_id, result]));
   const upcoming = exams.filter((exam) => exam.status === "scheduled");
@@ -24,7 +28,7 @@ export default async function StudentExamsPage() {
 
   return <main className="student-dashboard"><aside className="student-sidebar"><Link href="/" className="student-brand"><span className="brand-mark">D</span><span>D8 Institute<small>Student portal</small></span></Link><p className="student-nav-label">LEARNING SPACE</p><nav aria-label="Student navigation"><Link href="/app"><PortalIcon name="overview"/>Overview</Link><Link href="/app/announcements"><PortalIcon name="announcements"/>Announcements</Link><Link href="/app/courses"><PortalIcon name="courses"/>My courses</Link><Link href="/app/exams" className="student-nav-active"><PortalIcon name="exams"/>Exams</Link><Link href="/app/profile" className="student-nav-link"><PortalIcon name="profile"/>Profile</Link></nav><StudentAccountBadge fullName={context?.profile.full_name} connected={Boolean(context)} /></aside>
     <section className="student-main"><header className="student-topbar"><div className="student-breadcrumb"><Link href="/app">Student portal</Link><span>/</span>Exams</div><Link className="student-public-link" href="/app/courses">View course paths <span aria-hidden="true">&gt;</span></Link></header><div className="student-content exams-content">
-      {!configured ? <div className="student-preview-banner"><span aria-hidden="true">i</span><p><strong>UI preview</strong> - connect Supabase to display scheduled exams and published results.</p></div> : <div className="student-preview-banner"><span aria-hidden="true">i</span><p><strong>Assessment records</strong> - exam notices and published results are connected. Timed question attempts and course-specific exam eligibility are not connected.</p></div>}
+      {!configured ? <div className="student-preview-banner"><span aria-hidden="true">i</span><p><strong>UI preview</strong> - connect Supabase to display assigned exams and published results.</p></div> : assignmentError ? <div className="student-preview-banner"><span aria-hidden="true">i</span><p><strong>Exam assignments could not load.</strong> Refresh and retry.</p></div> : <div className="student-preview-banner"><span aria-hidden="true">i</span><p><strong>Assigned assessments</strong> - scheduled exams appear after the academy assigns them to your account. Timed attempts resume on the same signed-in device session.</p></div>}
       <section className="exams-heading"><div><p className="home-eyebrow">YOUR ASSESSMENTS</p><h1>Exams</h1><p>Review assessment instructions, schedules, and results published for your account.</p></div><span className="exams-header-icon"><PortalIcon name="exams"/></span></section>
       {(examError || resultError) && <p className="admin-payment-empty" role="alert">Assessment records could not load. Refresh and retry.</p>}
       <nav className="exam-view-tabs" aria-label="Exam sections"><a className="active" href="#upcoming">Upcoming <span>{upcoming.length}</span></a><a href="#completed">Completed <span>{completed.length}</span></a></nav>

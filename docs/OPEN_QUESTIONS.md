@@ -6,8 +6,8 @@ These values were blank in the supplied brief. Build settings as editable values
 |---|---|---|
 | Domain | No public domain configured | Confirm domain and DNS owner |
 | First admin email | Owner account is active in the D8 Institute production project | Confirm whether the owner wants any additional admin accounts |
-| Student end-to-end test | One authorized temporary student profile is pending and not onboarded | Complete a fresh email-code login and onboarding before testing student-only flows, then remove the temporary account |
-| D8 Institute Supabase project | Project `befpqvnocgwhioiknemk` is in West EU (Ireland); dashboard labels `main` as Production; twelve migrations are recorded remotely. The unrelated `kpBook` project remains untouched. | Keep production keys private and rotate them if they are exposed |
+| Student end-to-end test | One authorized temporary student profile is pending and not onboarded | Complete the OTP sign-in and onboarding before testing student-only flows, then remove the temporary account |
+| D8 Institute Supabase project | Project `befpqvnocgwhioiknemk` is in West EU (Ireland); dashboard labels `main` as Production; sixteen migrations are recorded remotely. The unrelated `kpBook` project remains untouched. | Keep production keys private and rotate them if they are exposed |
 | Owner bootstrap | The user-confirmed first owner account is active; the bootstrap event is in `audit_log` | No further input required for the initial owner |
 | Logo | Use text wordmark until supplied | Provide approved logo and usage variants |
 | Phone / WhatsApp | No contact destination configured | Provide business number and WhatsApp preference |

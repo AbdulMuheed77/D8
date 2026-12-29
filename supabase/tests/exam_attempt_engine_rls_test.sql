@@ -1,0 +1,32 @@
+begin;
+select plan(26);
+
+select ok((select relrowsecurity from pg_class where oid = 'public.academy_exam_assignments'::regclass), 'exam assignments have RLS');
+select ok((select relrowsecurity from pg_class where oid = 'public.academy_exam_attempts'::regclass), 'exam attempts have RLS');
+select ok((select relrowsecurity from pg_class where oid = 'public.academy_exam_attempt_answers'::regclass), 'attempt answers have RLS');
+select ok((select relrowsecurity from pg_class where oid = 'public.academy_exam_attempt_events'::regclass), 'attempt events have RLS');
+select ok(not has_table_privilege('anon', 'public.academy_exam_attempts', 'select'), 'anonymous users cannot read attempt records');
+select ok(not has_table_privilege('anon', 'public.academy_exam_attempt_answers', 'select'), 'anonymous users cannot read answer rows');
+select ok(not has_column_privilege('authenticated', 'public.academy_exam_attempts', 'question_order', 'select'), 'students cannot read the future question order');
+select ok(not has_column_privilege('authenticated', 'public.academy_exam_attempts', 'option_orders', 'select'), 'students cannot read answer option mappings');
+select ok(not has_column_privilege('authenticated', 'public.academy_exam_attempts', 'question_deadline', 'select'), 'students cannot directly read private timer state');
+select ok(has_column_privilege('authenticated', 'public.academy_exam_attempts', 'score', 'select'), 'students can read their RLS-filtered score');
+select ok(not has_table_privilege('authenticated', 'public.academy_exam_attempts', 'insert'), 'students cannot create attempt rows directly');
+select ok(not has_table_privilege('authenticated', 'public.academy_exam_attempts', 'update'), 'students cannot change attempt state directly');
+select ok(not has_table_privilege('authenticated', 'public.academy_exam_attempt_answers', 'insert'), 'students cannot write answer rows directly');
+select ok(not has_table_privilege('authenticated', 'public.academy_exam_attempt_answers', 'update'), 'students cannot alter locked answers');
+select ok(not has_table_privilege('authenticated', 'public.academy_exam_attempt_answers', 'delete'), 'attempt answers cannot be deleted');
+select ok(has_function_privilege('authenticated', 'public.start_exam_attempt(uuid)', 'execute'), 'students can request a guarded attempt start');
+select ok(has_function_privilege('authenticated', 'public.answer_exam_attempt(uuid,uuid,smallint)', 'execute'), 'students can submit a guarded answer');
+select ok(not has_function_privilege('anon', 'public.start_exam_attempt(uuid)', 'execute'), 'anonymous users cannot start attempts');
+select ok(not has_function_privilege('authenticated', 'app_private.finish_exam_attempt(uuid,public.academy_exam_attempt_status)', 'execute'), 'students cannot directly finalize arbitrary attempts');
+select ok(has_function_privilege('authenticated', 'app_private.exam_attempt_state(uuid)', 'execute'), 'private state is executable only to support the invoker wrapper');
+select ok(not (select prosecdef from pg_proc where oid = 'public.start_exam_attempt(uuid)'::regprocedure), 'public start wrapper does not run as an elevated role');
+select ok(exists (select 1 from pg_indexes where schemaname = 'public' and indexname = 'academy_exam_attempts_one_active_student_idx'), 'only one active attempt per student is indexed');
+select ok(exists (select 1 from pg_trigger where tgrelid = 'public.academy_exams'::regclass and tgname = 'academy_exams_require_questions_before_schedule' and not tgisinternal), 'an exam cannot be scheduled without active questions');
+select ok(exists (select 1 from pg_trigger where tgrelid = 'public.academy_exam_questions'::regclass and tgname = 'academy_exam_questions_lock_after_attempt' and not tgisinternal), 'question changes are blocked after an attempt starts');
+select ok(exists (select 1 from cron.job where jobname = 'expire-abandoned-exam-attempts'), 'abandoned attempts are finalized by a scheduled job');
+select ok((select position('academy_exam_assignments' in qual) > 0 and position('academy_exams.id' in qual) > 0 from pg_policies where schemaname = 'public' and tablename = 'academy_exams' and policyname = 'academy_exams_student_read'), 'student metadata policy checks assignments against the outer exam id');
+
+select * from finish();
+rollback;
