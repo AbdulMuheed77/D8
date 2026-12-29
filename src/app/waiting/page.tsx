@@ -1,10 +1,12 @@
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { hasSupabaseConfig } from "@/lib/supabase/config";
 import { requireProfile } from "@/lib/auth/guards";
 
 export const instant = false;
 
 export default async function WaitingPage() {
+  await connection();
   if (!hasSupabaseConfig()) return <main className="auth-page"><section className="auth-card solid-panel"><p className="eyebrow">Account approval</p><h1 className="section-title">Approval status needs a connected account</h1><p className="text-muted">Connect D8 Institute Supabase to read the current account status.</p></section></main>;
   const { profile } = await requireProfile();
   if (profile.role !== "student") redirect(profile.role === "teacher" ? "/teacher" : "/admin");
