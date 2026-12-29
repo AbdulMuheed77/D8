@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { PortalIcon } from "@/components/portal-icon";
+import { StudentAccountBadge } from "@/components/student-account-badge";
 import { requireActiveStudent } from "@/lib/auth/guards";
 
 export const instant = false;
 
 export default async function StudentPaymentsPage() {
   const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
-  if (configured) await requireActiveStudent();
+  const context = configured ? await requireActiveStudent() : null;
 
   return <main className="student-dashboard">
     <aside className="student-sidebar">
@@ -21,7 +22,7 @@ export default async function StudentPaymentsPage() {
         <Link href="/app/payments" className="student-nav-active"><PortalIcon name="payments"/>Payments</Link>
         <Link href="/app/profile" className="student-nav-link"><PortalIcon name="profile"/>Profile</Link>
       </nav>
-      <div className="sidebar-profile"><span className="student-avatar">S</span><span><strong>Student preview</strong><small>Demo dashboard</small></span></div>
+      <StudentAccountBadge fullName={context?.profile.full_name} connected={Boolean(context)} />
     </aside>
     <section className="student-main">
       <header className="student-topbar"><div className="student-breadcrumb"><Link href="/app">Student portal</Link><span>/</span>Payments</div><Link className="student-public-link" href="/refund-policy">Refund policy <span aria-hidden="true">&gt;</span></Link></header>
