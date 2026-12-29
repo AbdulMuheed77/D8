@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { getPublicAcademyProfile, phoneHref, whatsappHref } from "@/lib/academy/public-profile";
 import { ContactForm } from "./contact-form";
 
@@ -10,6 +11,7 @@ export const metadata = {
 export const instant = false;
 
 export default async function ContactPage() {
+  await connection();
   const profile = await getPublicAcademyProfile();
   const configuredOptions = [profile.publicEmail, profile.phone, profile.whatsapp, profile.campusAddress, profile.deskHours].some(Boolean);
   return <main className="contact-page">

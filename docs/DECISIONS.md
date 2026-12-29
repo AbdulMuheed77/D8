@@ -14,4 +14,4 @@
 - **Roles:** Store `student`, `teacher`, `admin`, and `owner` in `profiles.role`. New auth users always start as pending students. Staff roles can only be claimed from a database invitation matching the verified auth email. No browser signup accepts a role field.
 - **Local Supabase:** Use CLI 3.8.0 with `config.jsonc`. The CLI reports valid configuration. Local OTP templates send a six-digit token to both new and existing users.
 - **Demo identities:** Use test accounts only on localhost; the seed script refuses non-local hosts and production mode. Production owner bootstrap is a trusted one-time operator action, not a public signup flow.
-- **Hosted project:** The connected `kpBook` project is unrelated/unconfirmed and remains untouched. This app has no configured D8 Institute project.
+- **Hosted project:** D8 Institute uses Supabase project `befpqvnocgwhioiknemk` in West EU (Ireland). The unrelated `kpBook` project remains untouched.

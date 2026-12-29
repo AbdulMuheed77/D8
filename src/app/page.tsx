@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
 import { getPublicAcademyProfile } from "@/lib/academy/public-profile";
 
 const tracks = [
@@ -20,6 +21,7 @@ const steps = [
 export const instant = false;
 
 export default async function HomePage() {
+  await connection();
   const profile = await getPublicAcademyProfile();
   return (
     <main id="top" className="home-page">
