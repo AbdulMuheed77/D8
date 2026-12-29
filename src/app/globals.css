@@ -630,3 +630,35 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .admin-exam-instructions { white-space:pre-wrap;color:var(--ink-muted);font-size:11px;line-height:1.65; }
 @media(max-width:760px) { .live-exam-grid { grid-template-columns:1fr; }.admin-exam-form-card { grid-template-columns:1fr;gap:12px; }.admin-exam-form-card>div:first-child h2 { font-size:21px; } }
 @media(max-width:520px) { .admin-exam-form,.admin-exam-result-edit-form { grid-template-columns:1fr; }.admin-exam-wide { grid-column:auto; }.admin-exam-result-heading { align-items:flex-start;flex-direction:column; }.live-exam-card { padding:13px; }.live-exam-card h3 { font-size:19px; } }
+
+/* Admin question bank */
+.admin-exam-related-links { display:flex;flex-wrap:wrap;justify-content:flex-end;gap:9px 13px; }
+.admin-exam-related-links>a { color:var(--petrol-teal);font-size:9px;font-weight:700;text-decoration:none; }
+.admin-exam-archived-note { margin-top:12px;padding:10px 12px;border:1px solid #e3d7ad;border-radius:10px;background:#fff8e4;color:#65541d;font-size:10px; }
+.admin-question-list { display:grid;gap:10px;margin-top:12px; }
+.admin-question-card { padding:14px;border:1px solid #ffffffdf;border-radius:13px;background:#ffffffc7; }
+.admin-question-card.is-archived { opacity:.78; }
+.admin-question-card-head { display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ink-muted);font-size:9px;font-weight:700; }
+.admin-question-active,.admin-question-inactive { padding:4px 7px;border:1px solid #c4dacf;border-radius:999px;background:#eaf5ef;color:#21634d;font-size:8px;text-transform:uppercase;letter-spacing:.06em; }
+.admin-question-inactive { border-color:#d7dcd9;background:#f2f4f3;color:#68746f; }
+.admin-question-card h2 { margin:8px 0;color:var(--ink);font:500 20px/1.2 var(--font-display);white-space:pre-wrap; }
+.admin-question-card>ol { display:grid;gap:5px;margin:0;padding:0;list-style:none; }
+.admin-question-card>ol>li { display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid #e0e9e5;border-radius:9px;background:#fbfdfc;color:var(--ink-muted);font-size:9px; }
+.admin-question-card>ol>li>span { width:19px;height:19px;display:grid;flex:0 0 auto;place-items:center;border:1px solid #d2e0d9;border-radius:50%;color:var(--petrol-teal);font-size:8px;font-weight:700; }
+.admin-question-card>ol>li.is-correct { border-color:#b7d5c6;background:#edf6f0;color:#285d47; }
+.admin-question-card>ol>li>strong { margin-left:auto;color:#21634d;font-size:8px; }
+.admin-question-meta { margin:9px 0 0;color:var(--ink-muted);font-size:9px; }
+.admin-question-card details { margin-top:10px;padding-top:9px;border-top:1px solid #e1eae6; }
+.admin-question-card summary { color:var(--petrol-teal);font-size:9px;font-weight:700;cursor:pointer; }
+.admin-question-update-form { margin-top:10px; }
+.admin-question-update-form small { color:var(--ink-muted);font-size:8px;font-weight:400;line-height:1.45; }
+.admin-question-import-form { display:grid;gap:8px; }
+.admin-question-import-form>label { color:var(--ink);font-size:9px;font-weight:700; }
+.admin-question-import-form>input[type=file] { width:100%;padding:9px;border:1px dashed #b9ccc2;border-radius:9px;background:#f9fcfa;color:var(--ink-muted);font-size:9px; }
+.admin-question-import-preview { display:grid;gap:5px;padding:10px;border:1px solid #c8ded2;border-radius:10px;background:#eff7f1; }
+.admin-question-import-preview strong { color:#245d46;font-size:10px; }
+.admin-question-import-preview p { margin:0;color:var(--ink-muted);font-size:9px;line-height:1.4; }
+.admin-question-import-preview small { color:var(--ink-muted);font-size:8px; }
+.admin-question-import-form .form-error { margin:0;color:#a3332d;font-size:9px;line-height:1.5; }
+.admin-question-import-form .form-success { margin:0;color:#17694a;font-size:9px;line-height:1.5; }
+@media(max-width:600px) { .admin-exam-related-links { justify-content:flex-start; }.admin-question-card { padding:11px; }.admin-question-card h2 { font-size:18px; }.admin-question-card>ol>li { align-items:flex-start;flex-wrap:wrap; }.admin-question-card>ol>li>strong { width:100%;margin-left:27px; } }

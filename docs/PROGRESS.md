@@ -2,9 +2,9 @@
 
 ## Production verification update — 29 Dec 2026
 
-- A repeat production OTP test exposed an error-mapping gap: the database correctly rejected a second active laptop session, while Supabase's RPC details were being collapsed into a generic server error. The session registration layer now preserves this specific device-limit condition so the API returns the existing 409/device-reset path. The security limit is unchanged. Local lint, typecheck, production build, and the 49-route smoke audit pass. The post-fix login retest hit an expired OTP, so live device-reset routing remains unverified. The authorized temporary student account and its test records were removed afterward.
+- A repeat production OTP test exposed an error-mapping gap: the database correctly rejected a second active laptop session, while Supabase's RPC details were being collapsed into a generic server error. The session registration layer now preserves this specific device-limit condition so the API returns the existing 409/device-reset path. The security limit is unchanged. The post-fix login retest hit an expired OTP, so live device-reset routing remains unverified. One authorized temporary student profile remains pending and un-onboarded. No exam-question or result test rows have been written.
 
-- The D8 Institute hosted project is `befpqvnocgwhioiknemk` in West EU (Ireland). Seven local migrations are recorded remotely, and the hosted `profiles` table contains one active owner profile. The owner bootstrap is recorded in `audit_log`.
+- The D8 Institute hosted project is `befpqvnocgwhioiknemk` in West EU (Ireland). Twelve migrations are recorded remotely. Hosted profiles currently contain one active owner and one pending, un-onboarded authorized temporary student account. The owner bootstrap is recorded in `audit_log`.
 - Signed-in production browser checks confirmed the owner can open `/admin`, the student directory, leads, announcements, feedback, and settings. Empty required announcement and staff-invitation forms block submission with browser validation. No test records were written to production.
 - The owner identity is not treated as a student. `/app` remains student-only and redirects the owner to `/no-permission`; a separate student account is needed to verify student-only journeys.
 - Added `/admin/activity`, a protected latest-100 audit viewer with search across its loaded records, and `/admin/reports`, which calculates live totals for currently connected tables. Course, exam, and payment metrics remain explicitly unavailable.
@@ -13,9 +13,17 @@
 - The public academy profile now loads through a server helper that requests only approved columns and waits for request-time data. The homepage brand and contact page details read owner-saved public settings, while empty contact fields remain hidden. Local lint, typecheck, optimized build, and the unauthenticated 49-route/25-destination smoke audit pass. Production `/` and `/contact` both returned HTTP 200 after deployment `dpl_BZbDL5mRW64Q6rFQnVenYiizLGkA`; the contact page showed no unconfirmed contact placeholders.
 - Supabase's current warning list includes leaked-password protection disabled, seven authenticated-executable `SECURITY DEFINER` functions, and two multiple-permissive-policy warnings. The function linter findings need an authorization-body review before changing grants because the app intentionally uses guarded RPCs.
 
+## Question bank implementation — 29 Dec 2026
+
+- Added hosted migrations `20261229090844_exam_question_bank` and `20261229091037_exam_total_integrity`. The private question table has row-level security with three admin-only policies, audit metadata, archive-in-place updates, and a database guard for total marks. The hosted table currently contains zero question rows.
+- Local admin screens now support question creation, editing and archival, plus CSV import with browser preview and server-side validation. CSV import supports up to 50 rows and 1 MB. Excel workbooks and student-facing timed attempts remain unfinished.
+- Local lint, TypeScript checking and optimized production build pass. The smoke audit passes for 55 routes and 25 internal destinations when pointed at the freshly built app on port 3100. This is route and unauthenticated-access verification, not signed-in admin or student form testing.
+- The new question-bank code has not yet been deployed at this point in the log. The hosted SQL schema is ready, but no question content was added.
+- `supabase test db` remains blocked because Docker Desktop is unavailable. The question-bank pgTAP test file is present but has not executed.
+
 ## Current phase
 
-Phase 3 — public website and course discovery screens (UI-first; service connections deferred).
+Phase 4 and Phase 6 — payment and assessment connections are in progress. Course/video content remains intentionally deferred.
 
 ## Phase 0 and Phase 1 complete
 
@@ -157,7 +165,8 @@ Implemented the final five Stitch preview screens: student dashboard, admin over
 - Added admin-authored exam notices with a confirmed schedule, student-facing instructions, maximum marks, and draft/scheduled/completed/archived status.
 - Added admin-only manual score entry and editing. Results can be published to the selected student only after the exam is marked completed. Database RLS enforces the same rule, constrains scores to the exam maximum, and students can read only their own published result.
 - Connected student scheduled/completed exam lists, exam detail and instruction views, published result detail, and admin exam/results screens. Active student accounts can see all scheduled exam notices because course-specific eligibility is not connected yet.
-- Applied hosted migrations `20261229082104_assessment_records` and `20261229083800_result_publish_after_exam_completion` to D8 Institute. Both new tables have RLS enabled, and they contain no exam or result rows.
+- Applied hosted migrations `20261229082104_assessment_records` and `20261229084344_result_publish_after_exam_completion` to D8 Institute. Both new tables have RLS enabled, and they contain no exam or result rows.
 - Local lint, TypeScript, optimized production build, and the 49-route UI smoke audit passed after these changes. The 20-assertion pgTAP suite is present but was not run because the local database test container is unavailable.
 - No production exams or scores were created. Admin/student interactive journeys still need testing with the owner session and a separate active student account. Timed question attempts, answer storage, auto-scoring, course enrolment eligibility, and official question content remain unconnected.
-- Added request-time rendering to onboarding, waiting, and paused account-state pages after the production error monitor showed a Supabase auth `Date.now()` prerender warning on onboarding. The change passed local lint, typecheck, production build, and UI route audit; production verification will follow the deployment.
+- Added request-time rendering to onboarding, waiting, and paused account-state pages after the production error monitor showed a Supabase auth `Date.now()` prerender warning on onboarding. The change passed local lint, typecheck, production build, and UI route audit. Production deployment `dpl_EWQd1Ct3FZRb8SY3CRPr4g42UQFd` is Ready, unauthenticated protected-route checks reached the `/sign-in` redirect, and Vercel reported no runtime errors in the five minutes after release.
+

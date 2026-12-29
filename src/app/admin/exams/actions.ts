@@ -60,6 +60,14 @@ export async function updateExamAction(_previous: ExamActionState, formData: For
   if (!parsed.success) return { status: "error", message: parsed.error.issues[0]?.message ?? "Review the exam update." };
   try {
     const { supabase } = await requireActiveAdmin();
+    const [{ data: activeQuestions, error: questionError }, { data: recordedResults, error: resultError }] = await Promise.all([
+      supabase.from("academy_exam_questions").select("marks").eq("exam_id", parsed.data.id).eq("is_active", true),
+      supabase.from("academy_exam_results").select("score").eq("exam_id", parsed.data.id),
+    ]);
+    if (questionError || resultError) return { status: "error", message: "Question and result totals could not be checked. Retry the exam update." };
+    const questionTotal = (activeQuestions ?? []).reduce((sum, question) => sum + Number(question.marks), 0);
+    if (questionTotal > Number(parsed.data.totalMarks)) return { status: "error", message: "Maximum marks cannot be lower than the active question total." };
+    if ((recordedResults ?? []).some((result) => Number(result.score) > Number(parsed.data.totalMarks))) return { status: "error", message: "Maximum marks cannot be lower than a recorded student score." };
     const { data, error } = await supabase.from("academy_exams").update({
       title: parsed.data.title, description: parsed.data.description, instructions: parsed.data.instructions,
       schedule_note: parsed.data.scheduleNote, total_marks: parsed.data.totalMarks, status: parsed.data.status,
