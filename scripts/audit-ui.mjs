@@ -1,14 +1,53 @@
 const base = process.env.AUDIT_BASE_URL ?? "http://localhost:3000";
-const paths = ["/", "/contact", "/dev/ui", "/sign-in", "/sign-in/code?email=demo%40example.test", "/staff/sign-in", "/staff/sign-in/code?email=demo%40example.test", "/onboarding", "/waiting", "/device-reset", "/session-moved", "/paused", "/no-permission", "/app/announcements", "/app/feedback", "/app/profile", "/admin/leads", "/admin/announcements", "/admin/feedback"];
+const paths = ["/", "/courses", "/courses/full-stack-web-foundations", "/about", "/teachers", "/teachers/hamza-qureshi", "/results", "/verify", "/contact", "/faqs", "/privacy", "/terms", "/refund-policy", "/dev/ui", "/sign-in", "/sign-in/code?email=demo%40example.test", "/staff/sign-in", "/staff/sign-in/code?email=demo%40example.test", "/onboarding", "/waiting", "/device-reset", "/session-moved", "/paused", "/no-permission", "/app", "/app/announcements", "/app/courses", "/app/feedback", "/app/profile", "/app/exams", "/app/certificates", "/app/payments", "/app/assistant", "/admin", "/admin/students", "/admin/courses", "/admin/payments", "/admin/receipts", "/admin/exams", "/admin/announcements", "/admin/leads", "/admin/feedback", "/admin/reports", "/admin/activity", "/admin/settings", "/admin/assistant", "/admin/website", "/teacher", "/teacher/courses"];
 let failures = 0;
 const checkedLinks = new Set();
+
+function isProtectedPath(pathname) {
+  return /^\/(app|admin|teacher)(\/|$)/.test(pathname)
+    || ["/onboarding", "/waiting", "/device-reset", "/paused"].includes(pathname)
+    || /^\/preview\/(learning|night|payments|popups)\//.test(pathname)
+    || pathname.startsWith("/payments/");
+}
+
+function streamedRedirect(html) {
+  const match = html.match(/NEXT_REDIRECT;(?:replace|push);([^;]+);(\d+);/);
+  return match ? { destination: decodeURIComponent(match[1]), status: Number(match[2]) } : null;
+}
+
+function checkResponse(path, response, html) {
+  if (!response.ok) {
+    console.log(`FAIL ${path}: HTTP ${response.status}`);
+    failures++;
+    return false;
+  }
+
+  const redirect = streamedRedirect(html);
+  if (redirect) {
+    if (isProtectedPath(new URL(path, base).pathname) && redirect.destination === "/sign-in") {
+      console.log(`PASS ${path}: unauthenticated access redirects to /sign-in`);
+    } else {
+      console.log(`FAIL ${path}: unexpected redirect to ${redirect.destination}`);
+      failures++;
+    }
+    return false;
+  }
+
+  if (isProtectedPath(new URL(path, base).pathname)) {
+    console.log(`FAIL ${path}: expected an unauthenticated sign-in redirect`);
+    failures++;
+    return false;
+  }
+
+  return true;
+}
 
 for (const path of paths) {
   try {
     const response = await fetch(new URL(path, base));
     const html = await response.text();
+    if (!checkResponse(path, response, html)) continue;
     const checks = [
-      [response.ok, `HTTP ${response.status}`],
       [!/<a\b[^>]*\bhref\s*=\s*["']#(?:["'])/i.test(html), "no href=\"#\" links"],
       [!/(lorem|coming soon|TODO)/i.test(html), "no placeholder copy"],
       [/<html\b[^>]*\blang=/i.test(html), "document language is set"],
@@ -26,9 +65,10 @@ for (const path of paths) {
       if (checkedLinks.has(targetPath)) continue;
       checkedLinks.add(targetPath);
       const linkResponse = await fetch(target);
-      const ok = linkResponse.ok;
-      console.log(`${ok ? "PASS" : "FAIL"} internal link ${targetPath}: HTTP ${linkResponse.status}`);
-      if (!ok) failures++;
+      const linkHtml = await linkResponse.text();
+      if (checkResponse(targetPath, linkResponse, linkHtml)) {
+        console.log(`PASS internal link ${targetPath}: HTTP ${linkResponse.status}`);
+      }
     }
   } catch (error) {
     console.error(`FAIL ${path}: could not fetch ${base} (${error.message})`);

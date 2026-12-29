@@ -5,9 +5,9 @@ These values were blank in the supplied brief. Build settings as editable values
 | Setting | Current handling | Owner input needed |
 |---|---|---|
 | Domain | No public domain configured | Confirm domain and DNS owner |
-| First admin email | No production admin seeded | Provide owner email for invitation |
-| D8 Institute Supabase project | Project created in West EU (Ireland); dashboard labels `main` as Production. No migrations applied yet. The unrelated `kpBook` project remains untouched. | Add URL and API keys to local `.env.local`; keep the secret key private |
-| Owner bootstrap | No confirmed owner email or trusted bootstrap identity | Confirm who should receive the one-time owner role |
+| First admin email | Owner account is active in the D8 Institute production project | Confirm whether the owner wants any additional admin accounts |
+| D8 Institute Supabase project | Project `befpqvnocgwhioiknemk` is in West EU (Ireland); dashboard labels `main` as Production; seven migrations are recorded remotely. The unrelated `kpBook` project remains untouched. | Keep production keys private and rotate them if they are exposed |
+| Owner bootstrap | The user-confirmed first owner account is active; the bootstrap event is in `audit_log` | No further input required for the initial owner |
 | Logo | Use text wordmark until supplied | Provide approved logo and usage variants |
 | Phone / WhatsApp | No contact destination configured | Provide business number and WhatsApp preference |
 | Campus address | One editable setting, not published until confirmed | Confirm exact address (brief notes competing 42-B/24-B values) |

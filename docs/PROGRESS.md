@@ -1,5 +1,15 @@
 # Build progress
 
+## Production verification update — 29 Dec 2026
+
+- The D8 Institute hosted project is `befpqvnocgwhioiknemk` in West EU (Ireland). Seven local migrations are recorded remotely, and the hosted `profiles` table contains one active owner profile. The owner bootstrap is recorded in `audit_log`.
+- Signed-in production browser checks confirmed the owner can open `/admin`, the student directory, leads, announcements, feedback, and settings. Empty required announcement and staff-invitation forms block submission with browser validation. No test records were written to production.
+- The owner identity is not treated as a student. `/app` remains student-only and redirects the owner to `/no-permission`; a separate student account is needed to verify student-only journeys.
+- Added `/admin/activity`, a protected latest-100 audit viewer with search across its loaded records, and `/admin/reports`, which calculates live totals for currently connected tables. Course, exam, and payment metrics remain explicitly unavailable.
+- Added owner-editable academy public profile and private payment settings. Public visitors have column-level access only to public profile fields. The RPC was tested as the owner inside a rolled-back transaction, an unknown identity was rejected, and anonymous privilege checks confirmed no private payment read or settings-update execution.
+- `npm run lint`, `npm run typecheck`, and `npm run build` pass. The local unauthenticated route audit passes for 49 routes and 25 internal destinations. Production browser verification and deployment remain to be run for the new pages.
+- Supabase's current warning list includes leaked-password protection disabled, seven authenticated-executable `SECURITY DEFINER` functions, and two multiple-permissive-policy warnings. The function linter findings need an authorization-body review before changing grants because the app intentionally uses guarded RPCs.
+
 ## Current phase
 
 Phase 3 — public website and course discovery screens (UI-first; service connections deferred).
@@ -113,10 +123,10 @@ Implemented the final five Stitch preview screens: student dashboard, admin over
 - Added a hosted `public.leads` table with RLS, admin/owner-only inbox access, private notes, status tracking, and a server-side submit function with email validation and a per-email hourly limit.
 - Applied migration `20261227095552_public_leads_and_admin_inbox` to the D8 Institute hosted Supabase project. A transaction-scoped test called the submission function as `anon` and rolled the test row back.
 - Replaced the contact page's local preview form with a validated Next.js Server Action and built the admin lead inbox at `/admin/leads`.
-- Admin save behavior and full browser journey still need testing against a real app admin account. The hosted `profiles` table currently has no account rows, so no admin user exists to sign into the inbox yet.
+- Admin save behavior was checked in the live owner session. Full browser journeys that submit business records remain untested to avoid creating production test content.
 - Applied `20261227102418_connected_announcements_feedback` remotely. Added RLS-protected announcements, per-student read status, and private feedback/moderation tables.
 - Connected student announcement search/category/read filters, mark-read and mark-all actions, admin announcement drafts/publishing/status updates, student feedback submission/editing, and admin review/response screens.
-- Verified RLS is enabled and policies exist on all three new tables. Anonymous roles have no access to these tables. App-account browser tests remain pending because the hosted Auth project has no users.
+- Verified RLS is enabled and policies exist on all three new tables. Anonymous roles have no access to these tables. The owner session is now available for protected admin checks; a separate student identity is still needed for student-only journeys.
 - Hardened the announcements and feedback policies to require an active, unmoved app session. Public contact intake now calls its rate-limited RPC only from server code using the server-side Supabase secret key. Supabase security advisors no longer report that lead RPC as anonymously executable.
 - Connected student profile fields, registered-device display, profile editing, and sign-out. Avatar upload still waits on the private storage bucket and owner-approved media rules.
 - Connected the admin student directory to protected profile records with search/status filters, live dashboard counts, account detail, registered devices, and device-reset request history.
@@ -125,5 +135,6 @@ Implemented the final five Stitch preview screens: student dashboard, admin over
 - Connected and deployed the student admin directory, account status review, and approve/reject controls for open device-reset requests. Device-reset reviews use the existing audited RPC that revokes matching active device sessions on approval.
 - Connected and deployed owner-only staff invitations on `/admin/settings`, including role, expiry validation, invite history, and a notice that email delivery needs separate Supabase configuration. The invite grant uses the existing owner-checked database RPC.
 - Latest deployment `dpl_2Q467HB9QHYHSfTwg4xZb2PjPPHW` is Ready. Production GET checks for contact, admin, student, and device-reset routes returned successfully. Protected pages issued sign-in redirects without an active session.
-- Signed-in browser E2E remains pending because the hosted project has zero user profiles. The owner email and first owner provisioning are still waiting on the user.
-- Next work is to connect other non-course, non-video modules and update this report as each vertical flow is tested.
+- The owner account has been provisioned and activated. The production browser verified access to the admin workspace and its connected sections. Student account E2E remains pending until a separate student can sign in.
+- The activity log, connected-record summary, and owner settings are implemented locally and the owner settings migration is applied remotely. Authenticated browser checks and deployment remain before those UI routes can be considered production-complete.
+- Next work is to keep connecting non-course, non-video modules while requiring owner-confirmed payment details and provider credentials before enabling money movement, signed playback, or AI.
