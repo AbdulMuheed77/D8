@@ -539,3 +539,47 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .academy-settings-form>[role=status],.academy-settings-form>[role=alert] { margin:0;padding:11px 13px;border:1px solid #b9d9c8;border-radius:10px;background:#edf8f1;font-size:12px; }
 .academy-settings-form>[role=alert] { border-color:#e2b9ae;background:#fff0eb;color:#842f22; }
 @media(max-width:600px) { .academy-settings-group { padding:15px; }.academy-settings-fields { grid-template-columns:1fr; }.academy-settings-wide { grid-column:auto; }.academy-settings-form>button { width:100%; }.academy-payment-toggles { display:grid;grid-template-columns:1fr 1fr;gap:12px; } }
+
+.admin-payment-panel { margin-top:18px;padding:20px;border:1px solid #ffffffdf;border-radius:16px;background:#ffffffcf;box-shadow:0 13px 34px #07403f09; }
+.admin-payment-panel-heading { display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px; }
+.admin-payment-panel-heading .home-eyebrow { margin:0 0 4px;font-size:9px; }
+.admin-payment-panel-heading h2 { margin:0;color:var(--ink);font:500 25px/1.12 var(--font-display); }
+.admin-payment-panel-heading p:not(.home-eyebrow) { margin:6px 0 0;color:var(--ink-muted);font-size:10px;line-height:1.5; }
+.admin-payment-panel-heading>a { padding:9px 12px;border:1px solid #d4e3dc;border-radius:999px;background:#fbfdfc;color:var(--petrol-teal);font-size:9px;font-weight:700;text-decoration:none; }
+.admin-payment-form { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+.admin-payment-form label { display:grid;gap:6px;color:var(--ink-muted);font-size:10px;font-weight:700; }
+.admin-payment-form input,.admin-payment-form select,.admin-payment-form textarea { width:100%;min-height:40px;padding:9px 11px;border:1px solid #d4e1da;border-radius:10px;background:white;color:var(--ink);font:inherit;font-size:11px; }
+.admin-payment-form textarea { min-height:76px;resize:vertical; }
+.admin-payment-form input:focus-visible,.admin-payment-form select:focus-visible,.admin-payment-form textarea:focus-visible { outline:2px solid var(--petrol-teal);outline-offset:2px; }
+.admin-payment-wide { grid-column:1/-1; }
+.admin-payment-form button { min-height:42px;padding:0 17px;border:0;border-radius:999px;background:var(--petrol-teal);color:white;font:inherit;font-size:10px;font-weight:700;cursor:pointer; }
+.admin-payment-form button:disabled { opacity:.6;cursor:wait; }
+.admin-payment-form [role=status],.admin-payment-form [role=alert] { margin:10px 0 0;padding:10px 12px;border:1px solid #b9d9c8;border-radius:10px;background:#edf8f1;font-size:10px; }
+.admin-payment-form [role=alert] { border-color:#e2b9ae;background:#fff0eb;color:#842f22; }
+.admin-payment-empty { margin:0;padding:16px;border:1px dashed #cfddd6;border-radius:12px;background:#fbfdfc;color:var(--ink-muted);font-size:11px;line-height:1.5; }
+.admin-payment-table { min-width:780px; }
+.admin-payment-table td strong { color:var(--ink); }
+.payments-receipts { margin-top:14px;padding:18px;border:1px solid #ffffffdf;border-radius:16px;background:#ffffffc9; }
+.payments-receipts .teacher-section-heading { margin-bottom:8px; }
+.payments-receipts .teacher-section-heading h2 { margin:0;color:var(--ink);font:500 24px/1.1 var(--font-display); }
+.payments-receipt-row { display:grid;grid-template-columns:minmax(0,1fr) auto 14px;align-items:center;gap:14px;padding:13px 3px;border-top:1px solid #dce8e3;color:var(--ink);text-decoration:none; }
+.payments-receipt-row>span:first-child strong,.payments-receipt-row small { display:block; }
+.payments-receipt-row>span:first-child strong { font-size:11px; }
+.payments-receipt-row small { margin-top:4px;color:var(--ink-muted);font-size:9px; }
+.payments-receipt-amount { color:var(--deep-teal);font-size:11px;font-weight:700;text-align:right; }
+.payments-receipt-row>span:last-child { color:var(--petrol-teal);font-weight:700; }
+.payment-live-receipt { padding:24px;border:1px solid #ffffffed;border-radius:19px;background:#ffffffdc;box-shadow:0 15px 44px #07403f0c; }
+.payment-live-receipt-top { display:flex;align-items:flex-start;justify-content:space-between;gap:15px; }
+.payment-live-receipt-top .home-eyebrow { margin:0 0 6px;font-size:9px; }
+.payment-live-receipt-top h2 { margin:0;color:var(--ink);font:500 clamp(22px,3vw,30px)/1.1 var(--font-display);overflow-wrap:anywhere; }
+.payment-live-receipt-status { padding:7px 10px;border:1px solid #b5d8c0;border-radius:999px;background:#eaf7ed;color:#17663a;font-size:9px;font-weight:700; }
+.payment-live-receipt-amount { display:grid;gap:6px;margin:22px 0 8px;padding:16px;border:1px solid #d5e4dc;border-radius:13px;background:#f6fbf8; }
+.payment-live-receipt-amount span { color:var(--ink-muted);font-size:10px; }
+.payment-live-receipt-amount strong { color:var(--deep-teal);font:500 30px/1.1 var(--font-display); }
+.payment-live-receipt dl { margin:0; }
+.payment-live-receipt dl>div { display:grid;grid-template-columns:minmax(115px,.75fr) minmax(0,1.25fr);gap:13px;padding:12px 0;border-bottom:1px solid #e2ebe6;font-size:11px; }
+.payment-live-receipt dt { color:var(--ink-muted); }
+.payment-live-receipt dd { margin:0;color:var(--ink);font-weight:650;overflow-wrap:anywhere; }
+.payment-receipt-print { min-height:39px;margin-top:18px;padding:0 15px;border:0;border-radius:999px;background:var(--petrol-teal);color:white;font:inherit;font-size:10px;font-weight:700;cursor:pointer; }
+@media(max-width:700px) { .admin-payment-panel { padding:15px; }.admin-payment-panel-heading { flex-direction:column; }.admin-payment-form { grid-template-columns:1fr; }.admin-payment-wide { grid-column:auto; }.payments-receipt-row { grid-template-columns:minmax(0,1fr) auto;gap:9px; }.payments-receipt-row>span:last-child { display:none; }.payment-live-receipt { padding:16px; }.payment-live-receipt-amount strong { font-size:26px; } }
+@media print { body { background:white!important; }.receipt-print-hide { display:none!important; }.payment-detail-page { padding:0; }.payment-detail-width { width:100%; }.payment-live-receipt { border:0;box-shadow:none;padding:12px; }.payment-detail-heading { padding-top:0; }.payment-detail-heading h1 { font-size:30px; } }

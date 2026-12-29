@@ -141,3 +141,13 @@ Implemented the final five Stitch preview screens: student dashboard, admin over
 - The owner account has been provisioned and activated. The production browser verified access to the admin workspace and its connected sections. Student account E2E remains pending until a separate student can sign in.
 - Public contact settings still need confirmed email, phone, WhatsApp, campus address, and desk hours before those fields can appear on the website. None were invented or entered.
 - Next work is to keep connecting non-course, non-video modules while requiring owner-confirmed payment details and provider credentials before enabling money movement, signed playback, or AI.
+
+## Manual receipt workflow — 29 Dec 2026
+
+- Added the hosted `public.payment_receipts` table for payments an admin has already received and verified. Amount and three-letter currency are entered per record, so no course price or currency default is invented.
+- Applied migration `20261229080848_manual_payment_receipts` to D8 Institute. RLS is enabled with three policies for active students reading their own receipts and authenticated admin/owner read and insert. Anonymous read is denied. Browser clients cannot update or delete receipts or supply the receipt number or recording actor.
+- Receipt insertion creates an append-only audit entry. Database-generated receipt numbers, amount/method/date checks, and a check preventing future dates are enabled.
+- Connected admin `/admin/payments` and `/admin/receipts`, the payment count on `/admin`, and verified receipt history in the student dashboard, admin student detail, and printable `/payments/[id]` receipt.
+- No payment provider, checkout, transfer, or production receipt was activated or recorded. Database verification confirmed RLS, three policies, zero anonymous read, no authenticated update/delete, and zero live receipts.
+- Local lint, typecheck, optimized build, and the 49-route UI smoke audit passed after the final dashboard and student-detail refinements. Hosted pgTAP execution is still unavailable because the local Supabase CLI session is not authenticated and Docker is not running.
+- Student-owned receipt visibility and the new live form were not browser-tested with a real student account. The authorized temporary test user has already been removed, and no test receipt was written to production.
