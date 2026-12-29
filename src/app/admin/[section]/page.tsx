@@ -6,6 +6,7 @@ import { AdminWorkspaceShell } from "@/components/admin-workspace-shell";
 import { requireActiveAdmin } from "@/lib/auth/guards";
 import { StudentDirectory } from "@/app/admin/students/student-directory";
 import { RecordReceiptForm } from "@/app/admin/finance/record-receipt-form";
+import { CreateExamForm } from "@/app/admin/exams/exam-forms";
 
 const screens = {
   students: { title: "Students", heading: "Student accounts", eyebrow: "STUDENT ACCESS", icon: "profile" as const, description: "Review learner access and account status.", empty: "No student records are connected.", note: "Student names, access status, and course assignments are not available in this preview." },
@@ -56,6 +57,20 @@ async function AdminSectionContent({ params }: { params: Promise<{ section: stri
         {receiptError ? <p className="admin-payment-empty" role="alert">Receipt records could not load. Refresh and retry.</p> : receipts.length === 0 ? <p className="admin-payment-empty">No verified payment receipts have been recorded.</p> : <div className="admin-student-table-wrap"><table className="admin-student-table admin-payment-table"><thead><tr><th>Receipt</th><th>Student</th><th>Amount</th><th>Method</th><th>Purpose</th><th>Received</th></tr></thead><tbody>{receipts.map((receipt) => { const student = studentsById.get(receipt.student_id); return <tr key={receipt.id}><td><strong>{receipt.receipt_number}</strong><small>{receipt.external_reference || "No transfer reference"}</small></td><td><strong>{student?.full_name || "Student account"}</strong><small>{student?.student_number || receipt.student_id}</small></td><td><strong>{receipt.currency} {receipt.amount}</strong></td><td>{receipt.payment_method.replaceAll("_", " ")}</td><td>{receipt.course_label || "General payment"}</td><td>{receipt.received_on}</td></tr>; })}</tbody></table></div>}
       </section>
       <footer className="student-footer"><span>Only authenticated admins and owners can record or view all payment receipts.</span><Link href="/admin">Back to overview</Link></footer>
+    </AdminWorkspaceShell>;
+  }
+  if (section === "exams" && admin) {
+    const { data: exams, error } = await admin.supabase.from("academy_exams")
+      .select("id, title, status, schedule_note, total_marks, updated_at")
+      .order("updated_at", { ascending: false }).limit(200);
+    return <AdminWorkspaceShell active="exams" title="Exams">
+      <section className="admin-section-hero"><div><p className="home-eyebrow">ASSESSMENT WORKSPACE</p><h1>Exams and results</h1><p>Create an exam notice, confirm its student-facing schedule, and record verified scores after the exam.</p></div><span className="admin-welcome-mark"><PortalIcon name="exams"/></span></section>
+      <div className="student-preview-banner"><span aria-hidden="true">i</span><p><strong>Manual assessment records</strong> - question authoring, timed attempts, and automated scoring are not connected.</p></div>
+      <CreateExamForm/>
+      <section className="admin-payment-panel"><div className="admin-payment-panel-heading"><div><p className="home-eyebrow">SAVED ASSESSMENTS</p><h2>Recent exams</h2><p>Drafts are visible to admins. Scheduled and completed exams appear in active student accounts.</p></div></div>
+        {error ? <p className="admin-payment-empty" role="alert">Exam records could not load. Refresh and retry.</p> : !exams?.length ? <p className="admin-payment-empty">No exam records have been created.</p> : <div className="admin-student-table-wrap"><table className="admin-student-table admin-payment-table"><thead><tr><th>Exam</th><th>Status</th><th>Schedule</th><th>Total marks</th><th>Actions</th></tr></thead><tbody>{exams.map((exam) => <tr key={exam.id}><td><strong>{exam.title}</strong></td><td><span className={`admin-account-status is-${exam.status === "completed" ? "active" : exam.status === "archived" ? "rejected" : "pending"}`}>{exam.status}</span></td><td>{exam.schedule_note || "Not scheduled"}</td><td>{exam.total_marks}</td><td><Link href={`/admin/exams/${exam.id}`}>Details</Link><small><Link href={`/admin/exams/${exam.id}/results`}>Results</Link></small></td></tr>)}</tbody></table></div>}
+      </section>
+      <footer className="student-footer"><span>Only admin-entered scores can be published from this workspace.</span><Link href="/admin">Back to overview</Link></footer>
     </AdminWorkspaceShell>;
   }
 

@@ -151,3 +151,12 @@ Implemented the final five Stitch preview screens: student dashboard, admin over
 - No payment provider, checkout, transfer, or production receipt was activated or recorded. Database verification confirmed RLS, three policies, zero anonymous read, no authenticated update/delete, and zero live receipts.
 - Local lint, typecheck, optimized build, and the 49-route UI smoke audit passed after the final dashboard and student-detail refinements. Hosted pgTAP execution is still unavailable because the local Supabase CLI session is not authenticated and Docker is not running.
 - Student-owned receipt visibility and the new live form were not browser-tested with a real student account. The authorized temporary test user has already been removed, and no test receipt was written to production.
+
+## Assessment records — 29 Dec 2026
+
+- Added admin-authored exam notices with a confirmed schedule, student-facing instructions, maximum marks, and draft/scheduled/completed/archived status.
+- Added admin-only manual score entry and editing. Results can be published to the selected student only after the exam is marked completed. Database RLS enforces the same rule, constrains scores to the exam maximum, and students can read only their own published result.
+- Connected student scheduled/completed exam lists, exam detail and instruction views, published result detail, and admin exam/results screens. Active student accounts can see all scheduled exam notices because course-specific eligibility is not connected yet.
+- Applied hosted migrations `20261229082104_assessment_records` and `20261229083800_result_publish_after_exam_completion` to D8 Institute. Both new tables have RLS enabled, and they contain no exam or result rows.
+- Local lint, TypeScript, optimized production build, and the 49-route UI smoke audit passed after these changes. The 20-assertion pgTAP suite is present but was not run because the local database test container is unavailable.
+- No production exams or scores were created. Admin/student interactive journeys still need testing with the owner session and a separate active student account. Timed question attempts, answer storage, auto-scoring, course enrolment eligibility, and official question content remain unconnected.
