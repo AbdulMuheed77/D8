@@ -2,7 +2,7 @@
 
 ## Production verification update — 29 Dec 2026
 
-- A repeat production OTP test exposed an error-mapping gap: the database correctly rejected a second active laptop session, while Supabase's RPC details were being collapsed into a generic server error. The session registration layer now preserves this specific device-limit condition so the API returns the existing 409/device-reset path. The security limit is unchanged. Local lint, typecheck, and production build pass. The post-fix login still needs a successful hosted retest.
+- A repeat production OTP test exposed an error-mapping gap: the database correctly rejected a second active laptop session, while Supabase's RPC details were being collapsed into a generic server error. The session registration layer now preserves this specific device-limit condition so the API returns the existing 409/device-reset path. The security limit is unchanged. Local lint, typecheck, production build, and the 49-route smoke audit pass. The post-fix login retest hit an expired OTP, so live device-reset routing remains unverified. The authorized temporary student account and its test records were removed afterward.
 
 - The D8 Institute hosted project is `befpqvnocgwhioiknemk` in West EU (Ireland). Seven local migrations are recorded remotely, and the hosted `profiles` table contains one active owner profile. The owner bootstrap is recorded in `audit_log`.
 - Signed-in production browser checks confirmed the owner can open `/admin`, the student directory, leads, announcements, feedback, and settings. Empty required announcement and staff-invitation forms block submission with browser validation. No test records were written to production.
