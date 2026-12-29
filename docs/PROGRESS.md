@@ -18,7 +18,8 @@
 - Added hosted migrations `20261229090844_exam_question_bank` and `20261229091037_exam_total_integrity`. The private question table has row-level security with three admin-only policies, audit metadata, archive-in-place updates, and a database guard for total marks. The hosted table currently contains zero question rows.
 - Local admin screens now support question creation, editing and archival, plus CSV import with browser preview and server-side validation. CSV import supports up to 50 rows and 1 MB. Excel workbooks and student-facing timed attempts remain unfinished.
 - Local lint, TypeScript checking and optimized production build pass. The smoke audit passes for 55 routes and 25 internal destinations when pointed at the freshly built app on port 3100. This is route and unauthenticated-access verification, not signed-in admin or student form testing.
-- The new question-bank code has not yet been deployed at this point in the log. The hosted SQL schema is ready, but no question content was added.
+- Production deployment `dpl_CWUNvaE2ivBNX8r4ea8cVYt5PjvH` for commit `b10effa` is Ready at `https://d8-institute.vercel.app`. The homepage returned HTTP 200, the admin question-bank route redirected an unauthenticated request to sign-in, and Vercel reported no runtime errors in the first five minutes. No question content was added.
+- Signed-in admin question create/edit/archive and CSV import have not been exercised in production. The owner session is not available in this test context, and the authorized student test profile remains pending, so role-specific form interactions and student-only E2E still need a fresh authenticated run.
 - `supabase test db` remains blocked because Docker Desktop is unavailable. The question-bank pgTAP test file is present but has not executed.
 
 ## Current phase
