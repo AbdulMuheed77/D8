@@ -669,3 +669,12 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .admin-question-import-form .form-error { margin:0;color:#a3332d;font-size:9px;line-height:1.5; }
 .admin-question-import-form .form-success { margin:0;color:#17694a;font-size:9px;line-height:1.5; }
 @media(max-width:600px) { .admin-exam-related-links { justify-content:flex-start; }.admin-question-card { padding:11px; }.admin-question-card h2 { font-size:18px; }.admin-question-card>ol>li { align-items:flex-start;flex-wrap:wrap; }.admin-question-card>ol>li>strong { width:100%;margin-left:27px; } }
+.student-upcoming-exam-list { display:grid;gap:9px;margin-top:10px; }
+.student-upcoming-exam-list .live-exam-card { gap:6px;padding:13px;box-shadow:none; }
+.student-dashboard-announcements { display:grid;gap:7px; }
+.student-dashboard-announcements a { display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;padding:9px 11px;border:1px solid #dce8e3;border-radius:11px;background:#ffffffb8;color:var(--ink);text-decoration:none; }
+.student-dashboard-announcements a:hover { border-color:#a9c4b7;background:#ffffffdf; }
+.student-dashboard-announcements a:focus-visible { outline:3px solid #3c8b7a;outline-offset:2px; }
+.student-dashboard-announcements span { grid-column:1/-1;color:var(--petrol-teal);font-size:8px;font-weight:700;text-transform:uppercase; }
+.student-dashboard-announcements strong { overflow:hidden;font-size:10px;text-overflow:ellipsis;white-space:nowrap; }
+.student-dashboard-announcements time { color:var(--ink-muted);font-size:8px;white-space:nowrap; }

@@ -185,6 +185,12 @@ Implemented the final five Stitch preview screens: student dashboard, admin over
 - Local `npm run typecheck`, `npm run lint`, and `npm run build` passed. `npm run audit:ui` passed for 55 implemented routes and 25 internal destinations, including unauthenticated protected-route checks.
 - After the admin timed-attempt results panel was added, typecheck, lint, optimized production build, and the 55-route/25-destination UI smoke audit passed again.
 - After the overview update, typecheck, lint, optimized production build, and route smoke audit were rerun before release.
+
+## Student dashboard live records — 29 Dec 2026
+
+- Replaced the sample course and fake progress on `/app` with account-scoped Supabase data for assigned scheduled exams, recent announcements and unread count, and verified payment receipts with currency totals.
+- When a student has no course enrollment, the overview now explains that progress appears after enrollment and links to the real course area. No sample learner progress is presented as live.
+- Typecheck, lint, optimized production build, and the 55-route/25-destination UI smoke audit passed. Production deployment and signed-in account-data rendering still need verification with the pending student profile.
 - The 25-assertion pgTAP file is present but was not executed. Docker is unavailable locally and pgTAP is not installed on the hosted project. Direct hosted catalog checks confirmed RLS, column grants, wrapper security mode, and the cron job. Full admin/student authenticated interactions remain untested.
 - A temporary student profile remains pending and not onboarded. The student E2E test still needs the authorized OTP sign-in and onboarding to complete. Commit `179f5a8` (`179f5a8732aaeb0d817c69ea1ed1c810e968db7b`) is pushed to `master`, and Vercel production deployment `dpl_7rZnexZAcz1TfeqFdZRiBtjbNXDE` is Ready at `https://d8-institute.vercel.app`. The homepage returned HTTP 200. Unauthenticated `/app`, `/app/exams`, and `/admin` responses contain the expected redirect to `/sign-in`. Vercel reported no runtime errors in the latest 30-minute window. These checks do not verify signed-in interactions.
 
