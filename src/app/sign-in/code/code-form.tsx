@@ -66,7 +66,7 @@ export default function CodeForm({ email, configured, staffMode = false }: { ema
       <input className="text-field code-field" id="code" name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6,10}" minLength={6} maxLength={10} required value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 10))} disabled={!configured || busy} />
       <button className="button-primary" type="submit" disabled={!configured || busy || code.length < 6}>{busy ? "Checking…" : "Verify and continue"}</button>
     </form>
-    <button className="button-secondary mt-3 w-full" type="button" onClick={resend} disabled={!configured || busy || !email || resendWait > 0}>{resendWait > 0 ? `Send a new code in ${resendWait}s` : "Send a new code"}</button>
+    <button className="button-secondary mt-3 w-full" type="button" onClick={resend} disabled={!configured || busy || !email || resendWait > 0}>{resendWait > 0 ? `Request another code in ${resendWait}s` : "Request another code"}</button>
     {message && <p className="form-message" role="status">{message}</p>}
   </div>;
 }

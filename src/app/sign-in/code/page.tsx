@@ -9,6 +9,7 @@ export default async function EnterCodePage({ searchParams }: { searchParams: Pr
     <p className="eyebrow">Email verification</p>
     <h1 className="section-title">Enter your code</h1>
     <p className="text-muted">Enter the one-time code sent to {email || "your email"}.</p>
+    <p className="text-muted">The code expires 5 minutes after it is sent. You can request another code after the 30-second resend cooldown.</p>
     <CodeForm email={email} configured={Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)} />
   </section></main>;
 }
