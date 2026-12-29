@@ -36,17 +36,32 @@ async function streamRequest<T>(path: string, init: RequestInit = {}) {
   return { result: payload.result, customerCode: values.customerCode };
 }
 
-export async function createStreamDirectUpload(lectureId: string, title: string) {
-  const { result } = await streamRequest<{ uid: string; uploadURL: string }>("/direct_upload", {
+export async function createStreamDirectUpload(lectureId: string, title: string, fileSize: number) {
+  const values = config();
+  if (!Number.isSafeInteger(fileSize) || fileSize <= 0) throw new Error("A valid video file size is required.");
+  const endpoint = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(values.accountId)}/stream?direct_user=true`;
+  const encoded = (value: string) => Buffer.from(value, "utf8").toString("base64");
+  const metadata = [
+    `name ${encoded(title.slice(0, 180))}`,
+    `maxDurationSeconds ${encoded("3600")}`,
+    `expiry ${encoded(new Date(Date.now() + 60 * 60 * 1000).toISOString())}`,
+    "requiresignedurls",
+  ].join(",");
+  const response = await fetch(endpoint, {
     method: "POST",
-    body: JSON.stringify({
-      maxDurationSeconds: 3600,
-      requireSignedURLs: true,
-      meta: { name: title.slice(0, 180), academyLectureId: lectureId },
-    }),
+    cache: "no-store",
+    headers: {
+      Authorization: `Bearer ${values.apiToken}`,
+      "Tus-Resumable": "1.0.0",
+      "Upload-Length": String(fileSize),
+      "Upload-Metadata": metadata,
+    },
   });
-  if (!result.uid || !result.uploadURL) throw new Error("Stream did not return an upload URL.");
-  return result;
+  if (!response.ok) throw new Error("Cloudflare Stream could not reserve a resumable upload.");
+  const location = response.headers.get("Location");
+  const uid = response.headers.get("stream-media-id");
+  if (!location || !uid) throw new Error("Cloudflare Stream did not return the upload URL and video ID.");
+  return { uid, uploadURL: new URL(location, endpoint).toString() };
 }
 
 export async function getStreamVideo(videoUid: string) {
