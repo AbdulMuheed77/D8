@@ -33,7 +33,7 @@ export default function CodeForm({ email, configured, staffMode = false }: { ema
       } else {
         const registered = await registerSession();
         if (registered === "device_limit") { router.replace("/device-reset"); return; }
-        router.replace("/onboarding");
+        router.replace(registered.destination);
       }
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "That code could not be verified. Request a fresh code and try again.");
@@ -52,11 +52,12 @@ export default function CodeForm({ email, configured, staffMode = false }: { ema
     finally { setBusy(false); }
   }
   async function registerSession() {
-    const response = await fetch("/api/session/register", { method: "POST", credentials: "same-origin" });
-    const result = await response.json() as { error?: string };
+    const response = await fetch("/api/session/register", { method: "POST", credentials: "same-origin", cache: "no-store" });
+    const result = await response.json() as { error?: string; destination?: string };
     if (response.status === 409 && result.error === "device_limit") return "device_limit" as const;
     if (!response.ok) throw new Error(result.error ?? "A secure session could not be started.");
-    return "registered" as const;
+    if (!result.destination) throw new Error("A secure session started, but the account destination could not be loaded.");
+    return { destination: result.destination } as const;
   }
   return <div className="auth-form-wrap">
     {!configured && <div className="setup-notice" role="status">Supabase email sign-in is unavailable until project settings are added.</div>}

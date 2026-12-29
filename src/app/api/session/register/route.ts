@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { DeviceLimitError, registerDeviceSession, writeDeviceSessionCookies } from "@/lib/auth/device-session";
+import { getPostLoginPath } from "@/lib/auth/post-login";
 
 export async function POST(request: NextRequest) {
   try {
@@ -10,7 +11,7 @@ export async function POST(request: NextRequest) {
     const sessionId = claimsData?.claims?.session_id;
     if (!user || typeof sessionId !== "string") return NextResponse.json({ error: "Sign-in could not be verified." }, { status: 401 });
     const tokens = await registerDeviceSession(request, user.id, sessionId);
-    const response = NextResponse.json({ ok: true });
+    const response = NextResponse.json({ ok: true, destination: getPostLoginPath(tokens.profile) });
     response.headers.set("Cache-Control", "private, no-store");
     writeDeviceSessionCookies(response, tokens);
     return response;

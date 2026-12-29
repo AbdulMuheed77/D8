@@ -31,6 +31,12 @@ export async function registerDeviceSession(request: NextRequest, userId: string
   const sessionToken = createHmac("sha256", serviceKey).update(`${userId}:${authSessionId}`).digest("hex");
   const device = describeDevice(request.headers.get("user-agent") ?? "");
   const admin = createClient(url, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
+  const { data: profile, error: profileError } = await admin
+    .from("profiles")
+    .select("role, status, is_onboarded")
+    .eq("id", userId)
+    .maybeSingle();
+  if (profileError || !profile) throw new Error("The signed-in profile could not be loaded.");
   const { error } = await admin.rpc("register_device_session", {
     p_user_id: userId,
     p_auth_session_id: authSessionId,
@@ -48,7 +54,7 @@ export async function registerDeviceSession(request: NextRequest, userId: string
     if (/device_limit/i.test(errorText)) throw new DeviceLimitError();
     throw new Error("Session registration failed.");
   }
-  return { deviceToken, sessionToken };
+  return { deviceToken, sessionToken, profile };
 }
 
 export function writeDeviceSessionCookies(response: Response, tokens: { deviceToken: string; sessionToken: string }) {

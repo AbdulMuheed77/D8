@@ -25,10 +25,11 @@ export default function DeviceResetForm({ userId }: { userId: string }) {
   async function retry() {
     setBusy(true); setMessage("");
     try {
-      const response = await fetch("/api/session/register", { method: "POST", credentials: "same-origin" });
-      const result = await response.json() as { error?: string };
+      const response = await fetch("/api/session/register", { method: "POST", credentials: "same-origin", cache: "no-store" });
+      const result = await response.json() as { error?: string; destination?: string };
       if (!response.ok) throw new Error(result.error === "device_limit" ? "The registered slot is still in use. Wait for academy review and retry." : result.error ?? "A secure session could not be started.");
-      router.replace("/onboarding"); router.refresh();
+      if (!result.destination) throw new Error("A secure session started, but the account destination could not be loaded.");
+      router.replace(result.destination); router.refresh();
     } catch (error) { setMessage(error instanceof Error ? error.message : "The device could not be registered yet."); }
     finally { setBusy(false); }
   }
