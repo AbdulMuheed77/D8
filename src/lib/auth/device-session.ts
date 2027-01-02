@@ -27,7 +27,7 @@ export async function registerDeviceSession(request: NextRequest, userId: string
   const serviceKey = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) throw new Error("Device sessions need the server-side Supabase service key.");
 
-  const deviceToken = request.cookies.get("qg-device")?.value ?? randomBytes(32).toString("base64url");
+  let deviceToken = request.cookies.get("qg-device")?.value ?? randomBytes(32).toString("base64url");
   const sessionToken = createHmac("sha256", serviceKey).update(`${userId}:${authSessionId}`).digest("hex");
   const device = describeDevice(request.headers.get("user-agent") ?? "");
   const admin = createClient(url, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
@@ -37,6 +37,15 @@ export async function registerDeviceSession(request: NextRequest, userId: string
     .eq("id", userId)
     .maybeSingle();
   if (profileError || !profile) throw new Error("The signed-in profile could not be loaded.");
+  const { data: existingDevice, error: deviceLookupError } = await admin
+    .from("devices")
+    .select("user_id")
+    .eq("cookie_hash", sha256(deviceToken))
+    .maybeSingle();
+  if (deviceLookupError) throw new Error("The current device registration could not be checked.");
+  if (existingDevice && existingDevice.user_id !== userId) {
+    deviceToken = randomBytes(32).toString("base64url");
+  }
   const { error } = await admin.rpc("register_device_session", {
     p_user_id: userId,
     p_auth_session_id: authSessionId,
