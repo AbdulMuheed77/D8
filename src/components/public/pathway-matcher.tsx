@@ -55,7 +55,7 @@ export function PathwayMatcher() {
   const [openId, setOpenId] = useState<string>(pathways[0].id);
 
   return (
-    <section className="border-b border-[#D8D3C8] bg-white py-20 sm:py-24" aria-labelledby="sounds-like-you-heading">
+    <section id="pathways" className="scroll-mt-20 border-b border-[#D8D3C8] bg-white py-20 sm:py-24" aria-labelledby="sounds-like-you-heading">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
         <ScrollReveal>
           <div className="max-w-2xl">
@@ -74,7 +74,7 @@ export function PathwayMatcher() {
           </div>
         </ScrollReveal>
 
-        <div className="mt-10 grid gap-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {pathways.map((item, idx) => {
             const isOpen = openId === item.id;
             const Icon = item.icon;
@@ -87,7 +87,7 @@ export function PathwayMatcher() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE_EDITORIAL }}
-                className={`overflow-hidden rounded-2xl border transition-colors duration-300 ${
+                className={`group overflow-hidden rounded-2xl border transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_46px_-26px_rgba(11,27,42,0.28)] ${
                   isOpen
                     ? "border-[#142B40] bg-[#F7F5F0] shadow-[0_18px_40px_-20px_rgba(11,27,42,0.18)]"
                     : "border-[#D8D3C8] bg-white hover:border-[#C4A46B]"
@@ -98,9 +98,9 @@ export function PathwayMatcher() {
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => setOpenId(item.id)}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                  className="flex min-h-40 w-full items-start justify-between gap-4 px-6 py-6 text-left"
                 >
-                  <div className="flex items-center gap-4">
+                  <div className="flex h-full flex-col items-start gap-4">
                     <motion.span
                       animate={{
                         scale: isOpen ? 1.06 : 1,
@@ -116,12 +116,10 @@ export function PathwayMatcher() {
                       <h3 className="m-0 font-[family-name:var(--font-display)] text-xl font-medium text-[#0B1B2A] sm:text-2xl">
                         {item.title}
                       </h3>
-                      <p className="mt-0.5 mb-0 text-xs text-[#65717D] sm:text-sm">{item.summary}</p>
+                      <p className="mt-1 mb-0 max-w-sm text-xs leading-relaxed text-[#65717D] sm:text-sm">{item.summary}</p>
                     </div>
                   </div>
-                  <span className="font-[family-name:var(--font-mono)] text-xs font-semibold text-[#142B40]">
-                    0{idx + 1}
-                  </span>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D8D3C8] font-[family-name:var(--font-mono)] text-[10px] font-semibold text-[#142B40] transition-colors group-hover:border-[#C4A46B]">0{idx + 1}</span>
                 </button>
 
                 <AnimatePresence initial={false}>
@@ -134,7 +132,7 @@ export function PathwayMatcher() {
                       transition={{ duration: 0.32, ease: EASE_EDITORIAL }}
                       className="overflow-hidden"
                     >
-                      <div className="flex flex-col justify-between gap-4 border-t border-[#D8D3C8] px-6 py-5 sm:flex-row sm:items-center sm:pl-[84px]">
+                      <div className="flex h-full flex-col justify-between gap-4 border-t border-[#D8D3C8] px-6 py-5">
                         <p className="m-0 max-w-2xl text-sm leading-relaxed text-[#0B1B2A]">
                           {item.detail}
                         </p>

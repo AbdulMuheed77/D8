@@ -169,17 +169,20 @@ export function TextReveal({
   className = "",
   as = "h1",
   delay = 0,
+  id,
 }: {
   text: string;
   className?: string;
   as?: "h1" | "h2" | "h3" | "p";
   delay?: number;
+  id?: string;
 }) {
   const words = text.split(" ");
   const Tag = motion[as];
 
   return (
     <Tag
+      id={id}
       className={className}
       initial="hidden"
       whileInView="visible"
