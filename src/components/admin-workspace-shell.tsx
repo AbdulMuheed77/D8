@@ -7,6 +7,7 @@ const nav = [
   { key: "overview", label: "Overview", href: "/admin", icon: "overview" as const },
   { key: "courses", label: "Courses", href: "/admin/courses", icon: "courses" as const },
   { key: "students", label: "Students", href: "/admin/students", icon: "profile" as const },
+  { key: "device-resets", label: "Device resets", href: "/admin/device-resets", icon: "profile" as const },
   { key: "announcements", label: "Announcements", href: "/admin/announcements", icon: "announcements" as const },
   { key: "feedback", label: "Feedback", href: "/admin/feedback", icon: "feedback" as const },
   { key: "leads", label: "Leads", href: "/admin/leads", icon: "profile" as const },

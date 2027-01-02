@@ -19,6 +19,7 @@ export async function reviewDeviceResetAction(_previous: DeviceResetReviewState,
     });
     if (error || !data) return { status: "error", message: "This request may already be reviewed or you may not have access." };
     revalidatePath("/admin/students");
+    revalidatePath("/admin/device-resets");
     revalidatePath(`/admin/students/${data.user_id}`);
     return { status: "saved", message: "Device reset request reviewed." };
   } catch {
