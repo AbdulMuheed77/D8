@@ -1,10 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SiteHeader } from "@/components/public/site-header";
 import { SiteFooter } from "@/components/public/site-footer";
 import { ParallaxImage, Reveal, Stagger, StaggerItem, TextReveal } from "@/components/motion/primitives";
 import { instructors } from "@/lib/teachers";
+import Image from "next/image";
 
 const principles = [
   [
@@ -53,48 +53,54 @@ export default function AboutPage() {
                 </Link>
               </Reveal>
             </div>
-            <ParallaxImage className="d8-img-zoom-wrap aspect-[4/3.2] rounded-3xl border border-[#D8D3C8] shadow-xl">
-              <Image
-                src="/stitch/home/image_2.png"
-                alt="D8 Institute principal in a library"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 48vw"
-                className="d8-img-zoom object-cover"
-              />
+            <ParallaxImage className="relative flex aspect-[4/3.2] flex-col justify-between overflow-hidden rounded-3xl border border-[#D8D3C8] bg-[#142B40] p-7 shadow-xl sm:p-10">
+              <span className="pointer-events-none absolute -right-10 -bottom-32 font-[family-name:var(--font-display)] text-[360px] leading-none text-white/[0.045]" aria-hidden="true">D8</span>
+              <span className="relative font-[family-name:var(--font-mono)] text-xs tracking-[0.16em] text-[#C4A46B] uppercase">The D8 approach</span>
+              <div className="relative max-w-lg"><span className="mb-4 block h-px w-14 bg-[#C4A46B]" /><p className="m-0 font-[family-name:var(--font-display)] text-3xl leading-tight text-white sm:text-5xl">Clear direction. Useful practice. Steady progress.</p></div>
+              <span className="relative self-end font-[family-name:var(--font-mono)] text-[10px] tracking-[0.16em] text-white/60 uppercase">Education that moves you forward</span>
             </ParallaxImage>
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-[1320px] gap-10 px-4 py-16 sm:px-8 sm:py-24 lg:grid-cols-[0.8fr_1.2fr]">
-          <Reveal>
-            <div>
-              <p className="mb-2 font-[family-name:var(--font-mono)] text-xs tracking-[0.16em] text-[#C4A46B] uppercase">
-                Our approach
-              </p>
-              <h2 className="m-0 font-[family-name:var(--font-display)] text-3xl font-medium text-[#0B1B2A] sm:text-5xl">
-                Make the next step feel possible.
-              </h2>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="space-y-4 text-base leading-relaxed text-[#65717D]">
-              <p className="m-0">
-                Learning can feel difficult when it has no clear direction. We shape courses into manageable steps, combine explanation with practice, and make progress easier to follow.
-              </p>
-              <p className="m-0">
-                Whether you are exploring a new skill or preparing for a goal, the work should be useful, welcoming, and grounded in steady effort.
-              </p>
-              <div className="mt-6 border-t border-[#D8D3C8] pt-5">
-                <p className="m-0 font-[family-name:var(--font-display)] text-2xl italic text-[#142B40]">
-                  Tariq Mahmood
-                </p>
-                <p className="mt-1 mb-0 font-[family-name:var(--font-mono)] text-xs text-[#65717D]">
-                  Principal, D8 Institute
-                </p>
+        <section className="overflow-hidden border-y border-[#D8D3C8] bg-[#F1EEE7] py-16 sm:py-24" aria-labelledby="founder-heading">
+          <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-4 sm:px-8 lg:grid-cols-[.88fr_1.12fr] lg:gap-20">
+            <Reveal className="relative mx-auto w-full max-w-[520px]">
+              <div className="absolute -top-7 -left-5 h-[72%] w-[72%] rounded-t-full border border-[#C4A46B]/70 sm:-top-10 sm:-left-9" aria-hidden="true" />
+              <div className="absolute right-[-5%] bottom-[5%] h-[36%] w-[36%] rounded-full border border-[#142B40]/15" aria-hidden="true" />
+              <div className="relative aspect-[.82] overflow-hidden rounded-t-[48%] border border-[#C4A46B]/65 bg-[#142B40] p-2 shadow-[0_28px_65px_rgba(20,43,64,.16)] sm:p-3">
+                <div className="relative h-full overflow-hidden rounded-t-[47%] bg-[#142B40]">
+                  <Image src="/founder-tariq-mahmood.jpeg" alt="Tariq Mahmood, Principal of D8 Institute" fill priority sizes="(max-width: 1023px) 85vw, 42vw" className="object-cover object-[64%_center] transition-transform duration-700 ease-out hover:scale-[1.045]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B2A]/40 via-transparent to-transparent" aria-hidden="true" />
+                </div>
               </div>
+              <span className="absolute right-0 bottom-5 rounded-full border border-white/70 bg-[#F7F5F0]/90 px-4 py-2 font-[family-name:var(--font-mono)] text-[10px] tracking-[.13em] text-[#142B40] uppercase shadow-lg sm:right-[-1rem]">D8 Institute · Leadership</span>
+            </Reveal>
+
+            <div className="py-2 lg:py-8">
+              <Reveal>
+                <p className="mb-3 font-[family-name:var(--font-mono)] text-xs tracking-[0.16em] text-[#C4A46B] uppercase">Meet the founder</p>
+                <TextReveal as="h2" id="founder-heading" text="Building skills. Shaping futures." className="m-0 max-w-3xl font-[family-name:var(--font-display)] text-4xl leading-[1.08] font-medium tracking-tight text-[#0B1B2A] sm:text-6xl" />
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-6 mb-0 font-[family-name:var(--font-display)] text-2xl text-[#142B40]">Tariq Mahmood</p>
+                <p className="mt-1 font-[family-name:var(--font-mono)] text-xs tracking-[.1em] text-[#65717D] uppercase">Principal, D8 Institute</p>
+                <p className="mt-6 max-w-2xl text-base leading-[1.85] text-[#65717D] sm:text-lg">
+                  D8 Institute brings structured courses, practical learning, and supportive teaching together for students building their next step. Learning is shaped into manageable stages, pairing clear explanation with practice so progress is easier to follow.
+                </p>
+                <p className="mt-4 max-w-2xl text-base leading-[1.85] text-[#65717D] sm:text-lg">
+                  The aim is to make learning useful, welcoming, and grounded in steady effort—helping students build skills they can carry into what comes next.
+                </p>
+              </Reveal>
+              <Stagger className="mt-8 grid max-w-2xl gap-3 sm:grid-cols-3">
+                {["Clear direction", "Useful practice", "Steady progress"].map((item, index) => <StaggerItem key={item}>
+                  <div className="h-full border-t border-[#C4A46B]/70 pt-3">
+                    <span className="font-[family-name:var(--font-mono)] text-[10px] text-[#C4A46B]">0{index + 1}</span>
+                    <p className="mt-1 mb-0 font-[family-name:var(--font-display)] text-lg text-[#142B40]">{item}</p>
+                  </div>
+                </StaggerItem>)}
+              </Stagger>
             </div>
-          </Reveal>
+          </div>
         </section>
 
         <section className="border-y border-[#D8D3C8] bg-white py-16 sm:py-24">
@@ -154,14 +160,9 @@ export default function AboutPage() {
                   href={`/teachers/${member.slug}`}
                   className="group block overflow-hidden rounded-2xl border border-[#D8D3C8] bg-white p-3 no-underline transition-all hover:-translate-y-1 hover:border-[#C4A46B]"
                 >
-                  <div className="d8-img-zoom-wrap relative aspect-[4/4.2] overflow-hidden rounded-xl bg-[#EFECE4]">
-                    <Image
-                      src={member.image}
-                      alt={member.name}
-                      fill
-                      sizes="(max-width: 700px) 80vw, 24vw"
-                      className="d8-img-zoom object-cover object-top"
-                    />
+                  <div className="relative flex aspect-[4/4.2] items-end overflow-hidden rounded-xl bg-[#142B40] p-5">
+                    <span className="pointer-events-none absolute -right-2 -bottom-12 font-[family-name:var(--font-display)] text-[150px] leading-none text-white/[0.055]" aria-hidden="true">D8</span>
+                    <span className="relative font-[family-name:var(--font-display)] text-5xl text-white">{member.name.split(" ").map((part) => part[0]).join("")}</span>
                   </div>
                   <div className="px-2 pt-4 pb-2">
                     <h3 className="m-0 font-[family-name:var(--font-display)] text-xl font-medium text-[#0B1B2A]">

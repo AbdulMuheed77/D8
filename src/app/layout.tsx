@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MotionProvider } from "@/components/motion/primitives";
+import { ThemeInitializer } from "@/components/public/theme-initializer";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,7 +12,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body>
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <ThemeInitializer />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

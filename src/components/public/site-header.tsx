@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 
 const primaryLinks = [
   { href: "/courses", label: "Courses" },
@@ -25,6 +25,7 @@ export function SiteHeader({ academyName = "D8 Institute" }: { academyName?: str
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [darkTheme, setDarkTheme] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -32,6 +33,20 @@ export function SiteHeader({ academyName = "D8 Institute" }: { academyName?: str
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("d8-theme");
+    const useDarkTheme = savedTheme === "dark";
+    document.documentElement.dataset.d8Theme = useDarkTheme ? "dark" : "light";
+    setDarkTheme(useDarkTheme);
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = darkTheme ? "light" : "dark";
+    document.documentElement.dataset.d8Theme = nextTheme;
+    window.localStorage.setItem("d8-theme", nextTheme);
+    setDarkTheme(nextTheme === "dark");
+  };
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -52,7 +67,11 @@ export function SiteHeader({ academyName = "D8 Institute" }: { academyName?: str
           : "border-b border-[#D8D3C8]/50 bg-[#F7F5F0]/75 backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex h-18 max-w-[1320px] items-center justify-between gap-6 px-4 sm:px-8">
+      <div
+        className={`mx-auto flex max-w-[1320px] items-center justify-between gap-6 px-4 transition-all duration-300 sm:px-8 ${
+          scrolled ? "h-16" : "h-18"
+        }`}
+      >
         <Link
           href="/"
           className="group flex items-center gap-3 text-[#0B1B2A] no-underline"
@@ -139,6 +158,15 @@ export function SiteHeader({ academyName = "D8 Institute" }: { academyName?: str
         </nav>
 
         <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${darkTheme ? "light" : "dark"} theme`}
+            title={`Switch to ${darkTheme ? "light" : "dark"} theme`}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D8D3C8] bg-white text-[#142B40] transition-colors hover:border-[#C4A46B] hover:bg-[#F7F5F0]"
+          >
+            {darkTheme ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
+          </button>
           <Link
             href="/sign-in"
             className="d8-btn d8-btn-primary d8-btn-shimmer group hidden items-center gap-2 rounded-full bg-[#142B40] px-5 py-2.5 text-sm font-semibold text-white no-underline shadow-sm hover:bg-[#0B1B2A] sm:inline-flex"

@@ -107,14 +107,16 @@ export function CatalogueList({ courses }: { courses: CatalogueCourse[] }) {
             {visible.map((course) => (
               <StaggerItem key={course.id}>
                 <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#D8D3C8] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#C4A46B] hover:shadow-[0_20px_44px_-18px_rgba(11,27,42,0.16)]">
-                  <div className="relative flex h-40 items-end bg-gradient-to-br from-[#142B40] to-[#0B1B2A] p-6">
-                    <span className="rounded-full border border-[#C4A46B]/40 bg-white/10 px-3 py-1 font-[family-name:var(--font-mono)] text-[11px] font-medium text-[#F7F5F0] backdrop-blur-xs">
-                      {course.subject}
-                    </span>
+                  <div className="relative flex min-h-48 items-end overflow-hidden bg-[#142B40] p-6">
+                    <span aria-hidden="true" className="pointer-events-none absolute -top-12 -right-2 font-[family-name:var(--font-display)] text-[210px] leading-none text-white/[0.045]">D8</span>
+                    <div className="relative z-10 flex w-full items-end justify-between gap-3">
+                      <span className="rounded-full border border-[#C4A46B]/40 bg-white/10 px-3 py-1 font-[family-name:var(--font-mono)] text-[11px] font-medium text-[#F7F5F0] backdrop-blur-xs">{course.subject}</span>
+                      <span className="font-[family-name:var(--font-mono)] text-[10px] tracking-[0.14em] text-[#C4A46B] uppercase">D8 / Learning path</span>
+                    </div>
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex items-center justify-between gap-2 font-[family-name:var(--font-mono)] text-[11px] text-[#65717D]">
-                      <span>{course.duration_label || "Duration to be announced"}</span>
+                      {course.duration_label && <span>{course.duration_label}</span>}
                       <span>{course.delivery_mode}</span>
                     </div>
                     <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-medium text-[#0B1B2A]">
@@ -125,18 +127,12 @@ export function CatalogueList({ courses }: { courses: CatalogueCourse[] }) {
                         with <strong className="text-[#142B40]">{course.teacher_name}</strong>
                       </p>
                     )}
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-[#65717D]">
-                      {course.description || "Course details will be updated by D8."}
-                    </p>
+                    {course.description && <p className="mt-3 flex-1 text-sm leading-relaxed text-[#65717D]">{course.description}</p>}
                     <div className="mt-4 flex flex-wrap gap-2">
                       <span className="rounded-full bg-[#F7F5F0] px-3 py-1 text-[11px] font-semibold text-[#142B40]">
                         {course.level}
                       </span>
-                      <span className="rounded-full bg-[#F7F5F0] px-3 py-1 text-[11px] font-semibold text-[#142B40]">
-                        {course.price_pkr === null
-                          ? "Fee not set"
-                          : `PKR ${Number(course.price_pkr).toLocaleString()}`}
-                      </span>
+                      {course.price_pkr !== null && <span className="rounded-full bg-[#F7F5F0] px-3 py-1 text-[11px] font-semibold text-[#142B40]">PKR {Number(course.price_pkr).toLocaleString()}</span>}
                     </div>
                     <div className="mt-5 flex items-center justify-between border-t border-[#EFECE4] pt-4">
                       <span className="text-xs text-[#65717D]">{course.subject}</span>

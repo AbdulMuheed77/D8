@@ -1,13 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, Compass, ShieldCheck } from "lucide-react";
+import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Compass, ShieldCheck } from "lucide-react";
 import {
   CountUp,
-  ParallaxImage,
   Reveal,
   Stagger,
   StaggerItem,
@@ -17,9 +16,10 @@ import { AnimatedAccordion, type FaqItem } from "@/components/public/animated-ac
 import { LearningJourney } from "@/components/public/learning-journey";
 import { PathwayMatcher } from "@/components/public/pathway-matcher";
 import { TestimonialCarousel, type PublicTestimonial } from "@/components/public/testimonial-carousel";
+import { GateReveal } from "@/components/public/gate-reveal";
+import { D8ApproachSection } from "@/components/public/d8-approach-section";
 import { instructors } from "@/lib/teachers";
 import type { CatalogueCourse } from "@/app/courses/catalogue-list";
-import { courses as sampleCourses } from "@/lib/courses";
 
 const homeFaqs: FaqItem[] = [
   {
@@ -53,35 +53,27 @@ export function HomeSections({
   publishedCourses: CatalogueCourse[];
   approvedTestimonials?: PublicTestimonial[];
 }) {
-  const hasLiveCourses = publishedCourses.length > 0;
-  const displayItems = useMemo(() => {
-    if (hasLiveCourses) {
-      return publishedCourses.map((c) => ({
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroScrollProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroParallaxY = useTransform(heroScrollProgress, [0, 1], [0, 64]);
+  const heroPointerXSource = useMotionValue(0);
+  const heroPointerX = useSpring(heroPointerXSource, { stiffness: 60, damping: 24, mass: 0.35 });
+  const displayItems = useMemo(
+    () => publishedCourses.map((c) => ({
         id: c.id,
         slug: c.slug,
         title: c.title,
         category: c.subject,
-        description: c.description || "Structured academy pathway.",
-        meta: `${c.duration_label || "Flexible"} · ${c.delivery_mode}`,
-        teacher: c.teacher_name || "D8 Faculty",
-        image: "/stitch/home/image_4.webp",
+        description: c.description,
+        meta: [c.duration_label, c.delivery_mode].filter(Boolean).join(" · "),
+        teacher: c.teacher_name,
         href: `/courses/${c.slug}`,
-        isSample: false,
-      }));
-    }
-    return sampleCourses.slice(0, 6).map((c) => ({
-      id: c.slug,
-      slug: c.slug,
-      title: c.title,
-      category: c.area,
-      description: c.description,
-      meta: `${c.length} · ${c.format}`,
-      teacher: c.teacher,
-      image: c.image,
-      href: `/courses/${c.slug}`,
-      isSample: true,
-    }));
-  }, [hasLiveCourses, publishedCourses]);
+      })),
+    [publishedCourses],
+  );
 
   const categories = useMemo(
     () => ["All", ...new Set(displayItems.map((item) => item.category))],
@@ -99,111 +91,67 @@ export function HomeSections({
 
   return (
     <>
-      {/* 1. Split-Screen Editorial Hero */}
-      <section className="relative overflow-hidden bg-[#F7F5F0] pt-10 pb-20 sm:pt-16 sm:pb-28" aria-labelledby="hero-title">
-        <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-4 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
-          <div className="relative z-10">
-            <Reveal delay={0.04}>
-              <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#D8D3C8] bg-white px-4 py-1.5 shadow-xs">
-                <span className="h-2 w-2 rounded-full bg-[#C4A46B]" aria-hidden="true" />
-                <span className="font-[family-name:var(--font-mono)] text-[11px] font-medium tracking-[0.14em] text-[#142B40] uppercase">
-                  {academyName} &middot; Est. to Inspire
-                </span>
+      {/* 1. Cinematic D8 Campus Hero */}
+      <section
+        ref={heroRef}
+        onMouseMove={(event) => {
+          const bounds = event.currentTarget.getBoundingClientRect();
+          heroPointerXSource.set(((event.clientX - bounds.left) / bounds.width - 0.5) * -10);
+        }}
+        onMouseLeave={() => heroPointerXSource.set(0)}
+        className="d8-campus-hero relative isolate flex min-h-[calc(100svh-72px)] items-center overflow-hidden bg-[#0B1B2A] text-white"
+        aria-labelledby="hero-title"
+      >
+        <motion.div className="d8-campus-parallax absolute -inset-y-[9%] inset-x-0 -z-20" style={{ y: heroParallaxY, x: heroPointerX }}>
+          <motion.div initial={{ scale: 1.055, opacity: 0.55 }} animate={{ scale: [1.055, 1.09], opacity: 1 }} transition={{ scale: { duration: 24, delay: 1.2, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }, opacity: { duration: 1.35, delay: 0.05, ease: [0.22, 1, 0.36, 1] } }} className="d8-campus-image-scale relative h-full w-full">
+            <Image src="/d8-campus.jpg" alt="D8 Institute campus at golden hour, with students arriving at the entrance" fill priority sizes="100vw" className="object-cover object-[64%_50%] sm:object-center" />
+          </motion.div>
+        </motion.div>
+        <div className="d8-campus-overlay pointer-events-none absolute inset-0 -z-10" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28 bg-gradient-to-b from-transparent to-[#0B1B2A]/55" />
+
+        <div className="mx-auto w-full max-w-[1320px] px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
+          <div className="max-w-[760px]">
+            <Reveal delay={0.12}>
+              <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-[#0B1B2A]/40 px-4 py-2 text-white/90 shadow-lg backdrop-blur-md">
+                <span className="h-2 w-2 rounded-full bg-[#D8B968] shadow-[0_0_0_4px_rgba(216,185,104,0.18)]" aria-hidden="true" />
+                <span className="font-[family-name:var(--font-mono)] text-[10px] font-medium tracking-[0.15em] uppercase">{academyName} <span className="mx-1 text-[#D8B968]">/</span> Lahore &amp; Online</span>
               </div>
             </Reveal>
 
-            <TextReveal
-              as="h1"
-              text="Education That Moves You Forward."
-              delay={0.08}
-              className="m-0 font-[family-name:var(--font-display)] text-[clamp(2.65rem,5.4vw,4.5rem)] leading-[1.04] font-medium tracking-[-0.025em] text-[#0B1B2A]"
-            />
+            <TextReveal as="h1" id="hero-title" text="Education That Moves You Forward." delay={0.18} className="m-0 max-w-[760px] font-[family-name:var(--font-display)] text-[clamp(3.25rem,8.2vw,7.4rem)] leading-[0.93] font-medium tracking-[-0.045em] text-white [text-shadow:0_3px_28px_rgba(0,0,0,0.25)]" />
 
-            <Reveal delay={0.22}>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#65717D] sm:text-lg">
+            <Reveal delay={0.5}>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-white/82 sm:mt-7 sm:text-lg">
                 Discover meaningful learning experiences, build practical skills, and take the next step towards your future.
               </p>
             </Reveal>
 
-            <Reveal delay={0.3}>
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <Link
-                  href="/courses"
-                  className="d8-btn d8-btn-primary d8-btn-shimmer group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#142B40] px-7 py-3 text-sm font-semibold text-white no-underline shadow-[0_12px_28px_-10px_rgba(20,43,64,0.5)] hover:bg-[#0B1B2A]"
-                >
-                  <span>Explore courses</span>
-                  <ArrowUpRight
-                    className="d8-btn-arrow h-4 w-4 text-[#C4A46B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
+            <Reveal delay={0.62}>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Link href="/courses" className="d8-btn d8-btn-primary d8-btn-shimmer group inline-flex min-h-12 items-center gap-3 rounded-full border border-[#E0C77C] bg-[#D8B968] px-6 py-3 text-sm font-bold text-[#0B1B2A] no-underline shadow-[0_14px_34px_-12px_rgba(0,0,0,0.55)] hover:bg-[#E5CC81]">
+                  Explore courses <ArrowUpRight className="d8-btn-arrow h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </Link>
-                <Link
-                  href="/sign-in"
-                  className="d8-btn d8-btn-secondary inline-flex min-h-12 items-center gap-2 rounded-full border border-[#D8D3C8] bg-white px-7 py-3 text-sm font-semibold text-[#142B40] no-underline hover:border-[#142B40]"
-                >
+                <Link href="/sign-in" className="d8-btn d8-btn-secondary inline-flex min-h-12 items-center gap-2 rounded-full border border-white/40 bg-[#0B1B2A]/30 px-6 py-3 text-sm font-semibold text-white no-underline backdrop-blur-md hover:border-white/70 hover:bg-[#0B1B2A]/50">
                   Student sign in
                 </Link>
               </div>
             </Reveal>
 
-            <Reveal delay={0.38}>
-              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#D8D3C8] pt-6 text-xs font-medium text-[#65717D]">
-                <span className="inline-flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#C4A46B]" aria-hidden="true" />
-                  Structured curriculum
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <Compass className="h-4 w-4 text-[#C4A46B]" aria-hidden="true" />
-                  Online &amp; Lahore campus
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-[#C4A46B]" aria-hidden="true" />
-                  Verifiable credentials
-                </span>
+            <Reveal delay={0.78}>
+              <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-xs font-medium text-white/85 sm:mt-12">
+                <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#D8B968]" aria-hidden="true" />Structured curriculum</span>
+                <span className="inline-flex items-center gap-2"><Compass className="h-4 w-4 text-[#D8B968]" aria-hidden="true" />Online &amp; Lahore campus</span>
+                <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-[#D8B968]" aria-hidden="true" />Verifiable credentials</span>
               </div>
             </Reveal>
           </div>
-
-          <div className="relative">
-            <ParallaxImage className="d8-img-zoom-wrap aspect-[4/3.4] w-full rounded-3xl border border-[#D8D3C8] bg-[#142B40] shadow-[0_28px_60px_-20px_rgba(11,27,42,0.28)]">
-              <Image
-                src="/stitch/home/classroom-hero-4k.webp"
-                alt="Instructor guiding students in a D8 Institute classroom"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 48vw"
-                className="d8-img-zoom object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B2A]/65 via-transparent to-transparent" />
-            </ParallaxImage>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 grid grid-cols-2 gap-3 sm:absolute sm:right-5 sm:bottom-5 sm:left-5 sm:mt-0"
-            >
-              <div className="rounded-2xl border border-white/25 bg-[#0B1B2A]/85 p-4 text-white backdrop-blur-md">
-                <p className="m-0 font-[family-name:var(--font-mono)] text-[10px] tracking-[0.14em] text-[#C4A46B] uppercase">
-                  Learning Model
-                </p>
-                <p className="mt-1 mb-0 font-[family-name:var(--font-display)] text-lg font-medium">
-                  Guided &amp; Practical
-                </p>
-              </div>
-              <div className="rounded-2xl border border-[#D8D3C8] bg-white/95 p-4 text-[#0B1B2A] backdrop-blur-md">
-                <p className="m-0 font-[family-name:var(--font-mono)] text-[10px] tracking-[0.14em] text-[#65717D] uppercase">
-                  Student Portal
-                </p>
-                <p className="mt-1 mb-0 font-[family-name:var(--font-display)] text-lg font-medium">
-                  Lessons · Exams · Results
-                </p>
-              </div>
-            </motion.div>
-          </div>
         </div>
-      </section>
 
+        <motion.a href="#pathways" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1 }} className="absolute right-5 bottom-6 hidden items-center gap-3 font-[family-name:var(--font-mono)] text-[9px] tracking-[0.15em] text-white/70 no-underline uppercase lg:flex">
+          Scroll to explore <span className="h-px w-10 bg-[#D8B968]" aria-hidden="true" />
+        </motion.a>
+      </section>
       {/* 2. Pillars Strip */}
       <section className="border-y border-[#D8D3C8] bg-white py-5" aria-label="Institute pillars">
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-4 text-xs font-semibold tracking-[0.12em] text-[#142B40] uppercase sm:px-8">
@@ -221,13 +169,13 @@ export function HomeSections({
       <PathwayMatcher />
 
       {/* 3. Course Discovery & Categories */}
-      <section className="bg-[#F7F5F0] py-20 sm:py-28" id="courses" aria-labelledby="courses-heading">
+      <section className="bg-[#F7F5F0] py-14 sm:py-20" id="courses" aria-labelledby="courses-heading">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
           <Reveal>
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div>
                 <p className="mb-2 font-[family-name:var(--font-mono)] text-xs tracking-[0.16em] text-[#C4A46B] uppercase">
-                  {hasLiveCourses ? "Published Catalogue" : "Curriculum Preview"}
+                  Published Catalogue
                 </p>
                 <h2
                   id="courses-heading"
@@ -245,17 +193,6 @@ export function HomeSections({
               </Link>
             </div>
           </Reveal>
-
-          {!hasLiveCourses && (
-            <Reveal delay={0.08}>
-              <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#D8D3C8] bg-white px-5 py-4 text-sm text-[#65717D]">
-                <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-[#C4A46B]" aria-hidden="true" />
-                <p className="m-0">
-                  <strong className="text-[#0B1B2A]">Sample curriculum preview:</strong> Published courses from the academy database appear automatically when live. You can explore sample outlines below or visit the live catalogue.
-                </p>
-              </div>
-            </Reveal>
-          )}
 
           <div className="mt-8 flex flex-wrap items-center gap-2" role="group" aria-label="Filter courses by category">
             {categories.map((cat) => {
@@ -290,22 +227,12 @@ export function HomeSections({
                   transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.2), ease: [0.22, 1, 0.36, 1] }}
                 >
                   <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#D8D3C8] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#C4A46B] hover:shadow-[0_20px_44px_-18px_rgba(11,27,42,0.16)]">
-                    <div className="d8-img-zoom-wrap relative h-52 w-full overflow-hidden bg-[#142B40]">
-                      <Image
-                        src={course.image}
-                        alt={course.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        className="d8-img-zoom object-cover"
-                      />
+                    <div className="relative flex h-52 w-full items-end overflow-hidden bg-[#142B40] p-5">
+                      <span className="pointer-events-none absolute -right-5 -bottom-16 font-[family-name:var(--font-display)] text-[180px] leading-none text-white/[0.045]" aria-hidden="true">D8</span>
                       <span className="absolute top-3.5 left-3.5 rounded-full bg-[#0B1B2A]/85 px-3 py-1 font-[family-name:var(--font-mono)] text-[10px] font-medium tracking-wider text-[#F7F5F0] uppercase backdrop-blur-xs">
                         {course.category}
                       </span>
-                      {course.isSample && (
-                        <span className="absolute top-3.5 right-3.5 rounded-full bg-[#C4A46B] px-2.5 py-0.5 text-[10px] font-bold text-[#0B1B2A]">
-                          Preview
-                        </span>
-                      )}
+                      <span className="relative max-w-[85%] font-[family-name:var(--font-display)] text-3xl leading-tight text-white">{course.title}</span>
                     </div>
                     <div className="flex flex-1 flex-col p-6">
                       <p className="m-0 font-[family-name:var(--font-mono)] text-[11px] text-[#65717D]">
@@ -318,9 +245,7 @@ export function HomeSections({
                         {course.description}
                       </p>
                       <div className="mt-5 flex items-center justify-between border-t border-[#EFECE4] pt-4">
-                        <span className="text-xs font-medium text-[#65717D]">
-                          Instructor: <strong className="text-[#0B1B2A]">{course.teacher}</strong>
-                        </span>
+                        {course.teacher && <span className="text-xs font-medium text-[#65717D]">Instructor: <strong className="text-[#0B1B2A]">{course.teacher}</strong></span>}
                         <Link
                           href={course.href}
                           className="inline-flex items-center gap-1 text-xs font-bold text-[#142B40] no-underline transition-colors group-hover:text-[#C4A46B]"
@@ -334,8 +259,18 @@ export function HomeSections({
               ))}
             </AnimatePresence>
           </motion.div>
+          {!filteredItems.length && (
+            <div className="mt-6 rounded-3xl border border-[#D8D3C8] bg-white px-6 py-8 text-center sm:py-9">
+              <h3 className="m-0 font-[family-name:var(--font-display)] text-2xl font-medium text-[#0B1B2A]">Published courses are coming soon.</h3>
+              <p className="mx-auto mt-2 mb-0 max-w-lg text-sm text-[#65717D]">D8 will list course outlines here once they are published. Contact the academy for current admission information.</p>
+              <Link href="/contact" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#142B40] no-underline">Ask the academy <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </div>
+          )}
         </div>
       </section>
+
+      {/* The D8 Approach — synchronized, accessible six-step feature */}
+      <D8ApproachSection />
 
       {/* 4. Interactive Learning Journey */}
       <LearningJourney />
@@ -364,10 +299,10 @@ export function HomeSections({
           <Reveal delay={0.16}>
             <div className="rounded-2xl border border-[#EFECE4] bg-[#F7F5F0] p-6">
               <p className="m-0 font-[family-name:var(--font-display)] text-4xl font-medium text-[#142B40]">
-                <CountUp value={hasLiveCourses ? publishedCourses.length : sampleCourses.length} />
+                <CountUp value={publishedCourses.length} />
               </p>
               <p className="mt-2 mb-0 text-sm font-semibold text-[#0B1B2A]">
-                {hasLiveCourses ? "Published Live Courses" : "Sample Learning Tracks"}
+                &quot;Published Courses&quot;
               </p>
               <p className="mt-1 mb-0 text-xs text-[#65717D]">Aligned with clear chapter outcomes</p>
             </div>
@@ -417,19 +352,21 @@ export function HomeSections({
                   href={`/teachers/${teacher.slug}`}
                   className="group block h-full overflow-hidden rounded-2xl border border-[#D8D3C8] bg-white p-3 no-underline transition-all duration-300 hover:-translate-y-1 hover:border-[#C4A46B] hover:shadow-[0_18px_40px_-18px_rgba(11,27,42,0.16)]"
                 >
-                  <div className="d8-img-zoom-wrap relative aspect-[4/4.2] w-full overflow-hidden rounded-xl bg-[#EFECE4]">
-                    <Image
-                      src={teacher.image}
-                      alt={teacher.name}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="d8-img-zoom object-cover object-top"
-                    />
+                  <div className="relative flex aspect-[4/4.2] w-full items-end overflow-hidden rounded-xl bg-[#142B40] p-5">
+                    <span className="pointer-events-none absolute -right-2 -bottom-12 font-[family-name:var(--font-display)] text-[150px] leading-none text-white/[0.055]" aria-hidden="true">D8</span>
+                    <span className="relative font-[family-name:var(--font-display)] text-5xl text-white">{teacher.name.split(" ").map((part) => part[0]).join("")}</span>
+                    <span className="absolute top-4 right-4 rounded-full border border-white/20 px-3 py-1 font-[family-name:var(--font-mono)] text-[9px] tracking-[0.12em] text-[#E8DCC4] uppercase">Faculty</span>
                   </div>
                   <div className="px-2 pt-4 pb-2">
-                    <p className="m-0 font-[family-name:var(--font-mono)] text-[10px] tracking-[0.12em] text-[#C4A46B] uppercase">
-                      {teacher.subject}
-                    </p>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="m-0 font-[family-name:var(--font-mono)] text-[10px] tracking-[0.12em] text-[#C4A46B] uppercase">
+                        {teacher.subject}
+                      </p>
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 text-[#142B40] opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                        aria-hidden="true"
+                      />
+                    </div>
                     <h3 className="mt-1 mb-1 font-[family-name:var(--font-display)] text-xl font-medium text-[#0B1B2A]">
                       {teacher.name}
                     </h3>
@@ -476,40 +413,8 @@ export function HomeSections({
         </div>
       </section>
 
-      {/* 8. Final Conversion CTA */}
-      <section className="bg-[#142B40] py-20 text-white sm:py-24">
-        <div className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-8 px-4 sm:px-8 lg:flex-row lg:items-center">
-          <Reveal>
-            <div className="max-w-2xl">
-              <p className="mb-2 font-[family-name:var(--font-mono)] text-xs tracking-[0.16em] text-[#C4A46B] uppercase">
-                Begin Your Pathway
-              </p>
-              <h2 className="m-0 font-[family-name:var(--font-display)] text-3xl font-medium tracking-tight text-white sm:text-5xl">
-                Ready to take your next step with {academyName}?
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#C8D3DC] sm:text-base">
-                Explore published courses or sign in to your student portal to continue learning.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/courses"
-                className="d8-btn d8-btn-shimmer inline-flex min-h-12 items-center gap-2 rounded-full bg-[#C4A46B] px-7 py-3 text-sm font-bold text-[#0B1B2A] no-underline hover:-translate-y-0.5"
-              >
-                Browse courses <ArrowUpRight className="d8-btn-arrow h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/contact"
-                className="d8-btn inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-3 text-sm font-semibold text-white no-underline hover:bg-white/20"
-              >
-                Contact academy
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      {/* Architectural gate reveal into the final call to action. */}
+      <GateReveal academyName={academyName} />
     </>
   );
 }

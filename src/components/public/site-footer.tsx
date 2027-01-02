@@ -33,10 +33,10 @@ export function SiteFooter({ profile }: { profile?: PublicAcademyProfile }) {
               Academy
             </p>
             <ul className="m-0 list-none space-y-2.5 p-0 text-sm">
-              <li><Link href="/courses" className="text-[#D4DCE3] no-underline transition-colors hover:text-white">Courses</Link></li>
-              <li><Link href="/teachers" className="text-[#D4DCE3] no-underline transition-colors hover:text-white">Teachers</Link></li>
-              <li><Link href="/about" className="text-[#D4DCE3] no-underline transition-colors hover:text-white">About D8</Link></li>
-              <li><Link href="/contact" className="text-[#D4DCE3] no-underline transition-colors hover:text-white">Contact</Link></li>
+              <li><Link href="/courses" className="d8-underline-link text-[#D4DCE3] no-underline transition-colors hover:text-white">Courses</Link></li>
+              <li><Link href="/teachers" className="d8-underline-link text-[#D4DCE3] no-underline transition-colors hover:text-white">Teachers</Link></li>
+              <li><Link href="/about" className="d8-underline-link text-[#D4DCE3] no-underline transition-colors hover:text-white">About D8</Link></li>
+              <li><Link href="/contact" className="d8-underline-link text-[#D4DCE3] no-underline transition-colors hover:text-white">Contact</Link></li>
             </ul>
           </div>
 
@@ -45,10 +45,10 @@ export function SiteFooter({ profile }: { profile?: PublicAcademyProfile }) {
               Verification &amp; Help
             </p>
             <ul className="m-0 list-none space-y-2.5 p-0 text-sm">
-              <li><Link href="/results" className="text-[#D4DCE3] no-underline transition-colors hover:text-white">Results lookup</Link></li>
-              <li><Link href="/verify" className="text-[#D4DCE3] no-underline transition-colors hover:text-white">Verify certificate</Link></li>
-              <li><Link href="/faqs" className="text-[#D4DCE3] no-underline transition-colors hover:text-white">FAQs</Link></li>
-              <li><Link href="/sign-in" className="text-[#D4DCE3] no-underline transition-colors hover:text-white">Student portal</Link></li>
+              <li><Link href="/results" className="d8-underline-link text-[#D4DCE3] no-underline transition-colors hover:text-white">Results lookup</Link></li>
+              <li><Link href="/verify" className="d8-underline-link text-[#D4DCE3] no-underline transition-colors hover:text-white">Verify certificate</Link></li>
+              <li><Link href="/faqs" className="d8-underline-link text-[#D4DCE3] no-underline transition-colors hover:text-white">FAQs</Link></li>
+              <li><Link href="/sign-in" className="d8-underline-link text-[#D4DCE3] no-underline transition-colors hover:text-white">Student portal</Link></li>
             </ul>
           </div>
 
@@ -57,10 +57,10 @@ export function SiteFooter({ profile }: { profile?: PublicAcademyProfile }) {
               Policies &amp; Access
             </p>
             <ul className="m-0 list-none space-y-2.5 p-0 text-sm">
-              <li><Link href="/privacy" className="text-[#D4DCE3] no-underline transition-colors hover:text-white">Privacy policy</Link></li>
-              <li><Link href="/terms" className="text-[#D4DCE3] no-underline transition-colors hover:text-white">Terms of use</Link></li>
-              <li><Link href="/refund-policy" className="text-[#D4DCE3] no-underline transition-colors hover:text-white">Refund policy</Link></li>
-              <li><Link href="/staff/sign-in" className="text-[#D4DCE3] no-underline transition-colors hover:text-white">Staff sign in</Link></li>
+              <li><Link href="/privacy" className="d8-underline-link text-[#D4DCE3] no-underline transition-colors hover:text-white">Privacy policy</Link></li>
+              <li><Link href="/terms" className="d8-underline-link text-[#D4DCE3] no-underline transition-colors hover:text-white">Terms of use</Link></li>
+              <li><Link href="/refund-policy" className="d8-underline-link text-[#D4DCE3] no-underline transition-colors hover:text-white">Refund policy</Link></li>
+              <li><Link href="/staff/sign-in" className="d8-underline-link text-[#D4DCE3] no-underline transition-colors hover:text-white">Staff sign in</Link></li>
             </ul>
           </div>
         </div>

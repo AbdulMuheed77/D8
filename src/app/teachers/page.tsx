@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { instructors } from "@/lib/teachers";
@@ -52,14 +51,10 @@ export default function TeachersPage() {
                   id={`teacher-${teacher.slug}`}
                   className="group grid scroll-mt-24 overflow-hidden rounded-2xl border border-[#D8D3C8] bg-white transition-all hover:border-[#C4A46B] hover:shadow-[0_20px_44px_-18px_rgba(11,27,42,0.16)] sm:grid-cols-[0.85fr_1.15fr]"
                 >
-                  <div className="d8-img-zoom-wrap relative min-h-64 overflow-hidden bg-[#EFECE4]">
-                    <Image
-                      src={teacher.image}
-                      alt={teacher.name}
-                      fill
-                      sizes="(max-width: 700px) 90vw, 40vw"
-                      className="d8-img-zoom object-cover object-top"
-                    />
+                  <div className="relative flex min-h-64 items-end overflow-hidden bg-[#142B40] p-7">
+                    <span className="pointer-events-none absolute -right-3 -bottom-16 font-[family-name:var(--font-display)] text-[190px] leading-none text-white/[0.045]" aria-hidden="true">D8</span>
+                    <span className="relative font-[family-name:var(--font-display)] text-6xl text-white">{teacher.name.split(" ").map((part) => part[0]).join("")}</span>
+                    <span className="absolute top-5 right-5 rounded-full border border-white/20 px-3 py-1 font-[family-name:var(--font-mono)] text-[9px] tracking-[0.12em] text-[#E8DCC4] uppercase">Faculty</span>
                   </div>
                   <div className="flex flex-col justify-center p-7">
                     <p className="m-0 font-[family-name:var(--font-mono)] text-[11px] tracking-[0.12em] text-[#C4A46B] uppercase">
