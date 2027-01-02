@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -6,6 +7,10 @@ import { SiteFooter } from "@/components/public/site-footer";
 import { Reveal, Stagger, StaggerItem, TextReveal } from "@/components/motion/primitives";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { instructors } from "@/lib/teachers";
+// This page reads the request's Supabase cookies to show published courses.
+// Keep it out of Next's instant prerender path so the request-bound client can run.
+export const instant = false;
+
 
 type TeacherCourse = {
   slug: string;
