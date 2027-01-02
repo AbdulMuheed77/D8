@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireActiveStudent } from "@/lib/auth/guards";
 import { PortalIcon } from "@/components/portal-icon";
 import { StudentAccountBadge } from "@/components/student-account-badge";
+import { WorkspaceMotionContent } from "@/components/motion/primitives";
 
 const modules = [
   { name: "Announcements", short: "Updates", icon: "announcements", href: "/app/announcements" },
@@ -49,6 +50,7 @@ export default async function StudentDashboardPage() {
     <section className="student-main">
       <header className="student-topbar"><div className="student-breadcrumb">Student portal <span>/</span> Overview</div><Link className="student-public-link" href="/courses">Browse courses <span aria-hidden="true">&gt;</span></Link></header>
       <div className="student-content">
+        <WorkspaceMotionContent>
         {!configured ? <div className="student-preview-banner"><span aria-hidden="true">i</span><p><strong>Supabase connection needed</strong> - connect the project to load account-specific announcements, exams, and receipts.</p></div> : dataError ? <div className="student-preview-banner" role="alert"><span aria-hidden="true">!</span><p><strong>Some dashboard records could not load.</strong> Refresh the page to try again. Each section below also links to its full record page.</p></div> : <div className="student-preview-banner"><span aria-hidden="true">i</span><p><strong>Your live student workspace</strong> - announcements, assigned exam schedules, and verified receipt totals are loaded from your account.</p></div>}
         <section className="student-welcome"><div><p className="home-eyebrow">YOUR LEARNING SPACE</p><h1>{context?.profile.full_name ? `Welcome, ${context.profile.full_name}.` : "Welcome back."}</h1><p>Your account overview shows records currently available to you.</p></div><div className="welcome-bookmark" aria-hidden="true"/></section>
         <section className="student-quick-grid" aria-label="Student portal sections">{modules.map((item) => <article className="student-quick-card" key={item.name}><span className="quick-icon"><PortalIcon name={item.icon as "announcements" | "courses" | "exams" | "certificates" | "payments" | "profile" | "feedback" | "assistant"}/></span><div><h2>{item.name}</h2><p>Open your {item.short.toLowerCase()} workspace.</p></div><Link className="coming-badge" href={item.href}>Open {item.short.toLowerCase()} &gt;</Link></article>)}</section>
@@ -66,6 +68,7 @@ export default async function StudentDashboardPage() {
           <article className="student-assistant-card"><span className="assistant-mark" aria-hidden="true">₨</span><p className="home-eyebrow">VERIFIED PAYMENTS</p><h2>{receiptError ? "Receipt totals unavailable" : `${receiptRows?.length ?? 0} receipt${receiptRows?.length === 1 ? "" : "s"}`}</h2><p>Only payments recorded by the academy as received and verified are included.</p>{currencyTotals.size > 0 ? <ul>{Array.from(currencyTotals.entries()).map(([currency, cents]) => <li key={currency}>{currency} {(cents / 100).toFixed(2)}</li>)}</ul> : <p>No verified payment receipts are recorded yet.</p>}<Link className="student-continue" href="/app/payments">Review payment history <span aria-hidden="true">&gt;</span></Link></article>
         </section>
         <footer className="student-footer"><span>Dashboard totals reflect records linked to your signed-in student account.</span><Link href="/contact">Need help?</Link></footer>
+        </WorkspaceMotionContent>
       </div>
     </section>
     <nav className="mobile-student-nav" aria-label="Student shortcuts"><Link href="/app"><PortalIcon name="overview"/>Overview</Link><Link href="/app/announcements"><PortalIcon name="announcements"/>Updates</Link><Link href="/app/courses"><PortalIcon name="courses"/>Courses</Link><Link href="/app/exams"><PortalIcon name="exams"/>Exams</Link><Link href="/app/profile"><PortalIcon name="profile"/>Profile</Link></nav>

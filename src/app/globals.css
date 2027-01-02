@@ -10,33 +10,41 @@
 @import "@fontsource/noto-nastaliq-urdu/500.css";
 
 :root {
-  --ink: #0E2A2B;
-  --ink-muted: #314B4C;
-  --deep-teal: #07403F;
+  --navy-primary: #142B40;
+  --navy-deep: #0B1B2A;
+  --ivory: #F7F5F0;
+  --ivory-soft: #EFECE4;
+  --white: #FFFFFF;
+  --gold-muted: #C4A46B;
+  --gold-soft: #E8DCC4;
+  --slate-grey: #65717D;
+  --ink: #0B1B2A;
+  --ink-muted: #65717D;
+  --deep-teal: #142B40;
   --on-deep-teal: #FFFFFF;
-  --deep-teal-edge: #042B2A;
-  --petrol-teal: #0B6E6B;
-  --turmeric-yellow: #F5B81C;
-  --mist: #EAF3F0;
-  --soft-pistachio: #CFE6D8;
-  --pale-sky: #D5E8F2;
+  --deep-teal-edge: #0B1B2A;
+  --petrol-teal: #1E4466;
+  --turmeric-yellow: #C4A46B;
+  --mist: #F7F5F0;
+  --soft-pistachio: #ECE7DC;
+  --pale-sky: #E4E9EE;
   --surface-solid: #FFFFFF;
-  --surface-tint: #F1FFFE;
-  --outline-subtle: #C0C8C7;
-  --success: #1F8A4C;
-  --warning: #C2620E;
-  --danger: #C0322B;
+  --surface-tint: #F7F5F0;
+  --outline-subtle: #D8D3C8;
+  --success: #1F7A4C;
+  --warning: #B45D0E;
+  --danger: #B42E28;
   --font-interface: "Hanken Grotesk", sans-serif;
   --font-display: "Newsreader", Georgia, serif;
   --font-mono: "Spline Sans Mono", monospace;
 }
 
 * { box-sizing: border-box; }
-html { min-height: 100%; background: var(--mist); }
+html { min-height: 100%; background: var(--ivory); scroll-behavior: smooth; }
 body {
   min-height: 100vh; margin: 0; color: var(--ink); font-family: var(--font-interface);
-  background: radial-gradient(ellipse 42rem 32rem at 8% 4%, var(--soft-pistachio), transparent 72%),
-              radial-gradient(ellipse 42rem 34rem at 96% 12%, var(--pale-sky), transparent 70%), var(--mist);
+  background: radial-gradient(ellipse 46rem 34rem at 6% 2%, #EFECE4, transparent 70%),
+              radial-gradient(ellipse 44rem 34rem at 96% 8%, #E6EBF0, transparent 70%), var(--ivory);
   font-size: 16px; line-height: 1.625;
 }
 button, input { font: inherit; }
@@ -1069,4 +1077,447 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
   .motion-scene { opacity:0; }
   .motion-scene-one { opacity:1; }
   .motion-scene img { animation:none; }
+}
+
+/* ==========================================================================
+   D8 Institute Premium Corporate Workspace Theme (Navy + Ivory + Muted Gold)
+   ========================================================================== */
+.student-dashboard,
+.teacher-dashboard,
+.admin-dashboard {
+  background: var(--ivory) !important;
+  color: var(--ink);
+}
+
+.student-sidebar,
+.teacher-sidebar {
+  background: linear-gradient(180deg, #0B1B2A 0%, #142B40 100%) !important;
+  border-right: 1px solid rgba(196, 164, 107, 0.22) !important;
+  color: #F7F5F0 !important;
+}
+
+.student-sidebar .student-brand,
+.teacher-sidebar .student-brand {
+  color: #FFFFFF !important;
+}
+
+.student-sidebar .student-brand small,
+.teacher-sidebar .student-brand small {
+  color: #C4A46B !important;
+}
+
+.student-sidebar .brand-mark,
+.teacher-sidebar .brand-mark {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(196, 164, 107, 0.45);
+  color: #FFFFFF !important;
+}
+
+.student-nav-label {
+  color: #8FA0B0 !important;
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+}
+
+.student-sidebar nav a,
+.teacher-sidebar nav a {
+  color: #C8D3DC !important;
+  border-radius: 12px !important;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.student-sidebar nav a:hover,
+.teacher-sidebar nav a:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #FFFFFF !important;
+}
+
+.student-sidebar nav a.student-nav-active,
+.teacher-sidebar nav a.student-nav-active {
+  background: rgba(196, 164, 107, 0.16) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(196, 164, 107, 0.45) !important;
+}
+
+.student-sidebar nav a.student-nav-active svg,
+.teacher-sidebar nav a.student-nav-active svg {
+  color: #C4A46B !important;
+}
+
+.sidebar-profile {
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #F7F5F0 !important;
+}
+
+.sidebar-profile small {
+  color: #A8B4C0 !important;
+}
+
+.student-avatar {
+  background: #C4A46B !important;
+  color: #0B1B2A !important;
+  font-weight: 700;
+}
+
+.student-topbar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-bottom: 1px solid #D8D3C8 !important;
+  backdrop-filter: blur(12px);
+}
+
+.student-breadcrumb {
+  color: #65717D !important;
+}
+
+.student-breadcrumb a {
+  color: #142B40 !important;
+  font-weight: 600;
+}
+
+.student-public-link {
+  border: 1px solid #D8D3C8 !important;
+  background: #F7F5F0 !important;
+  color: #142B40 !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  font-weight: 600;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.student-public-link:hover {
+  border-color: #142B40 !important;
+  background: #FFFFFF !important;
+}
+
+.student-preview-banner {
+  background: #FFFFFF !important;
+  border: 1px solid #D8D3C8 !important;
+  border-left: 4px solid #C4A46B !important;
+  border-radius: 16px !important;
+  color: #0B1B2A !important;
+}
+
+.student-welcome {
+  background: linear-gradient(135deg, #142B40 0%, #0B1B2A 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(196, 164, 107, 0.35) !important;
+  border-radius: 24px !important;
+}
+
+.student-welcome .home-eyebrow {
+  color: #C4A46B !important;
+}
+
+.student-welcome h1 {
+  color: #FFFFFF !important;
+}
+
+.student-welcome p {
+  color: #C8D3DC !important;
+}
+
+.student-quick-card,
+.student-current-course,
+.student-next-card,
+.student-week-card,
+.student-assistant-card {
+  background: #FFFFFF !important;
+  border: 1px solid #D8D3C8 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 12px 30px -18px rgba(11, 27, 42, 0.14) !important;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.student-quick-card:hover {
+  transform: translateY(-2px);
+  border-color: #C4A46B !important;
+}
+
+.quick-icon {
+  background: #F7F5F0 !important;
+  color: #142B40 !important;
+  border: 1px solid #D8D3C8;
+}
+
+.coming-badge,
+.student-continue {
+  color: #142B40 !important;
+  font-weight: 700 !important;
+}
+
+.mobile-student-nav {
+  background: #0B1B2A !important;
+  border-top: 1px solid rgba(196, 164, 107, 0.25) !important;
+}
+
+.mobile-student-nav a {
+  color: #C8D3DC !important;
+}
+
+.mobile-student-nav a:hover {
+  color: #C4A46B !important;
+}
+
+/* ==========================================================================
+   D8 Institute Advanced Button Animation & Micro-Interaction System
+   ========================================================================== */
+:root {
+  --d8-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Shared tactile base for all D8 buttons and CTA links */
+.button-primary,
+.button-secondary,
+.home-button,
+.home-signin,
+.catalog-signin,
+.luxury-signin,
+.chip,
+.catalog-filters button,
+.student-public-link,
+.d8-btn {
+  position: relative;
+  overflow: hidden;
+  touch-action: manipulation;
+  transition:
+    transform 220ms var(--d8-ease-spring),
+    box-shadow 240ms var(--d8-ease-spring),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    opacity 200ms ease;
+}
+
+/* Hover lift & refined elevation */
+.button-primary:hover:not(:disabled),
+.home-button.primary:hover:not(:disabled),
+.home-button.light:hover:not(:disabled),
+.d8-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 14px 28px -12px rgba(11, 27, 42, 0.45), 0 0 0 1px rgba(196, 164, 107, 0.35);
+}
+
+.button-secondary:hover:not(:disabled),
+.home-button.secondary:hover:not(:disabled),
+.home-signin:hover:not(:disabled),
+.catalog-signin:hover:not(:disabled),
+.luxury-signin:hover:not(:disabled),
+.d8-btn-secondary:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.012);
+  border-color: var(--navy-primary);
+  box-shadow: 0 10px 22px -12px rgba(20, 43, 64, 0.25);
+}
+
+.chip:hover:not(:disabled),
+.catalog-filters button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--navy-primary);
+}
+
+/* Tactile click / tap press-down */
+.button-primary:active:not(:disabled),
+.button-secondary:active:not(:disabled),
+.home-button:active:not(:disabled),
+.home-signin:active:not(:disabled),
+.catalog-signin:active:not(:disabled),
+.luxury-signin:active:not(:disabled),
+.chip:active:not(:disabled),
+.catalog-filters button:active:not(:disabled),
+.student-public-link:active:not(:disabled),
+.d8-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.975) !important;
+  transition-duration: 90ms;
+}
+
+/* Selective subtle light-sweep shimmer on primary CTAs */
+.button-primary::before,
+.home-button.primary::before,
+.d8-btn-shimmer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 38%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(255, 255, 255, 0.06) 62%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  pointer-events: none;
+  transition: transform 620ms var(--d8-ease-spring);
+}
+
+.button-primary:hover:not(:disabled)::before,
+.home-button.primary:hover:not(:disabled)::before,
+.d8-btn-shimmer:hover:not(:disabled)::before {
+  transform: translateX(260%) skewX(-18deg);
+}
+
+/* Directional arrow micro-interactions */
+.button-primary > span[aria-hidden="true"],
+.button-secondary > span[aria-hidden="true"],
+.home-button > span[aria-hidden="true"],
+.track-link > span[aria-hidden="true"],
+.section-link > span[aria-hidden="true"],
+.coming-badge > span[aria-hidden="true"],
+.student-continue > span[aria-hidden="true"],
+.d8-btn svg,
+.d8-btn-arrow {
+  display: inline-flex;
+  transition: transform 240ms var(--d8-ease-spring);
+}
+
+.button-primary:hover:not(:disabled) > span[aria-hidden="true"],
+.button-secondary:hover:not(:disabled) > span[aria-hidden="true"],
+.home-button:hover:not(:disabled) > span[aria-hidden="true"],
+.track-link:hover > span[aria-hidden="true"],
+.section-link:hover > span[aria-hidden="true"],
+.coming-badge:hover > span[aria-hidden="true"],
+.student-continue:hover > span[aria-hidden="true"],
+.d8-btn:hover:not(:disabled) .d8-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Disabled & loading states */
+.button-primary:disabled,
+.button-secondary:disabled,
+.home-button:disabled,
+.d8-btn:disabled,
+button[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.button-primary:disabled::before,
+.home-button.primary:disabled::before,
+.d8-btn-shimmer:disabled::before {
+  display: none;
+}
+
+/* Accessible gold-ring focus indicator */
+.button-primary:focus-visible,
+.button-secondary:focus-visible,
+.home-button:focus-visible,
+.d8-btn:focus-visible {
+  outline: 2.5px solid var(--gold-muted);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-primary,
+  .button-secondary,
+  .home-button,
+  .home-signin,
+  .catalog-signin,
+  .luxury-signin,
+  .chip,
+  .catalog-filters button,
+  .student-public-link,
+  .d8-btn,
+  .d8-btn-arrow {
+    transition-duration: 0.01ms !important;
+  }
+  .button-primary::before,
+  .home-button.primary::before,
+  .d8-btn-shimmer::before {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   D8 Institute Seamless Right-to-Left Testimonial Stream
+   ========================================================================== */
+@keyframes d8-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.d8-marquee-viewport {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+.d8-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: d8-marquee-rtl 44s linear infinite;
+}
+
+.d8-marquee-viewport:hover .d8-marquee-track,
+.d8-marquee-viewport:focus-within .d8-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (max-width: 768px) {
+  .d8-marquee-track {
+    animation-duration: 34s;
+  }
+  .d8-marquee-viewport {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 2%, black 98%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 2%, black 98%, transparent 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d8-marquee-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .d8-marquee-track {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   D8 Institute Smooth Image Hover Zoom (Matched to spec-smcc.com)
+   ========================================================================== */
+.d8-img-zoom-wrap,
+.teacher-detail-photo,
+.checkout-course-image {
+  overflow: hidden;
+}
+
+.d8-img-zoom,
+.teacher-detail-photo img,
+.checkout-course-image img {
+  will-change: transform;
+  transform: scale(1);
+  transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+}
+
+.d8-img-zoom-wrap:hover .d8-img-zoom,
+.d8-img-zoom-wrap:focus-within .d8-img-zoom,
+.d8-img-zoom-wrap:active .d8-img-zoom,
+.group:hover .d8-img-zoom,
+.group:focus-within .d8-img-zoom,
+.group:active .d8-img-zoom,
+.teacher-detail-photo:hover img,
+.teacher-detail-photo:active img,
+.checkout-course-card:hover .checkout-course-image img,
+.checkout-course-card:active .checkout-course-image img {
+  transform: scale(1.08) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d8-img-zoom,
+  .teacher-detail-photo img,
+  .checkout-course-image img {
+    transition: none !important;
+    transform: none !important;
+  }
 }
