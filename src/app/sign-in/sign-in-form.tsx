@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Loader2 } from "lucide-react";
 import { createBrowserSupabaseClient } from "@/lib/supabase/browser";
 
 export default function SignInForm({ configured, staffMode = false, initialMessage = "" }: { configured: boolean; staffMode?: boolean; initialMessage?: string }) {
@@ -39,10 +40,10 @@ export default function SignInForm({ configured, staffMode = false, initialMessa
     <form onSubmit={requestCode} className="auth-form">
       <label className="field-label" htmlFor="email">Email address</label>
       <input className="text-field" id="email" name="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} disabled={!configured || busy} />
-      <button className="button-primary" type="submit" disabled={!configured || busy}>{busy ? "Sending…" : "Email me a verification code"}</button>
+      <button className="button-primary d8-btn d8-btn-shimmer inline-flex items-center justify-center gap-2" type="submit" disabled={!configured || busy} aria-busy={busy}>{busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}{busy ? "Sending…" : "Email me a verification code"}</button>
     </form>
     <div className="auth-divider"><span>or</span></div>
-    <button className="button-secondary w-full" type="button" onClick={googleSignIn} disabled={!configured || busy}>Continue with Google</button>
+    <button className="button-secondary d8-btn w-full inline-flex items-center justify-center gap-2" type="button" onClick={googleSignIn} disabled={!configured || busy} aria-busy={busy}>Continue with Google</button>
     {message && <p className="form-message" role="alert">{message}</p>}
     <p className="auth-footnote">{staffMode ? <>Staff access is invitation-only. Your role is checked against an active database invitation. <Link className="text-link" href="/sign-in">Student sign-in</Link></> : <>Staff use the <Link className="text-link" href="/staff/sign-in">invitation-only staff sign-in</Link>.</>}</p>
   </div>;

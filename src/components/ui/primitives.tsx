@@ -1,9 +1,31 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { Loader2 } from "lucide-react";
 
-export function Button({ children, variant = "primary", ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "secondary" }) {
-  return <button className={variant === "primary" ? "button-primary" : "button-secondary"} {...props}>{children}</button>;
+export function Button({
+  children,
+  variant = "primary",
+  loading = false,
+  disabled,
+  className = "",
+  ...props
+}: React.ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: "primary" | "secondary";
+  loading?: boolean;
+}) {
+  const baseClass = variant === "primary" ? "button-primary d8-btn d8-btn-shimmer" : "button-secondary d8-btn";
+  return (
+    <button
+      className={`${baseClass} inline-flex items-center justify-center gap-2 ${className}`.trim()}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      {...props}
+    >
+      {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+      {children}
+    </button>
+  );
 }
 
 export function GlassCard({ children, className = "" }: { children: ReactNode; className?: string }) {
