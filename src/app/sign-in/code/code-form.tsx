@@ -20,12 +20,12 @@ export default function CodeForm({ email, configured, staffMode = false }: { ema
     try {
       const supabase = createBrowserSupabaseClient();
       const { error } = await supabase.auth.verifyOtp({ email, token: code, type: "email" });
-      if (error) throw error;
+      if (error) throw new Error("That code is invalid or expired. Request the newest code and try again.");
       if (staffMode) {
         const { data: role, error: inviteError } = await supabase.rpc("claim_staff_invite");
         if (inviteError || !role) {
           await supabase.auth.signOut({ scope: "local" });
-          throw inviteError ?? new Error("No active staff invitation matches this email.");
+          throw new Error("Your email was verified, but this account has no active staff access. Use the exact invited email or ask the owner to check your access.");
         }
         const registered = await registerSession();
         if (registered === "device_limit") { router.replace("/device-reset"); return; }
