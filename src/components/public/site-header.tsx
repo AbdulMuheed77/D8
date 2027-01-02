@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -20,12 +20,31 @@ const exploreLinks = [
   { href: "/privacy", label: "Privacy Policy", note: "How student data is handled" },
 ];
 
+const THEME_CHANGE_EVENT = "d8-theme-change";
+
+function subscribeToTheme(onChange: () => void) {
+  window.addEventListener(THEME_CHANGE_EVENT, onChange);
+  return () => window.removeEventListener(THEME_CHANGE_EVENT, onChange);
+}
+
+function getThemeSnapshot() {
+  return document.documentElement.dataset.d8Theme === "dark";
+}
+
+function getServerThemeSnapshot() {
+  return false;
+}
+
 export function SiteHeader({ academyName = "D8 Institute" }: { academyName?: string }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [darkTheme, setDarkTheme] = useState(false);
+  const darkTheme = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -38,14 +57,14 @@ export function SiteHeader({ academyName = "D8 Institute" }: { academyName?: str
     const savedTheme = window.localStorage.getItem("d8-theme");
     const useDarkTheme = savedTheme === "dark";
     document.documentElement.dataset.d8Theme = useDarkTheme ? "dark" : "light";
-    setDarkTheme(useDarkTheme);
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   }, []);
 
   const toggleTheme = () => {
     const nextTheme = darkTheme ? "light" : "dark";
     document.documentElement.dataset.d8Theme = nextTheme;
     window.localStorage.setItem("d8-theme", nextTheme);
-    setDarkTheme(nextTheme === "dark");
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   };
 
   useEffect(() => {
