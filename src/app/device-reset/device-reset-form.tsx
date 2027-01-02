@@ -29,6 +29,7 @@ export default function DeviceResetForm({ userId }: { userId: string }) {
   const [request, setRequest] = useState<ResetRequest | null>(null);
   const [checkingRequest, setCheckingRequest] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [requestAgain, setRequestAgain] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
@@ -92,7 +93,13 @@ export default function DeviceResetForm({ userId }: { userId: string }) {
     try {
       const response = await fetch("/api/session/register", { method: "POST", credentials: "same-origin", cache: "no-store" });
       const result = await response.json() as { error?: string; destination?: string };
-      if (!response.ok) throw new Error(result.error === "device_limit" ? "The registered slot is still in use. Ask the academy to review the reset request and retry." : result.error ?? "A secure session could not be started.");
+      if (!response.ok && result.error === "device_limit") {
+        setRequestAgain(true);
+        const slotLabel = request?.requested_kind === "laptop" ? "laptop" : "phone or tablet";
+        setMessage(`This approved reset has already been used and another ${slotLabel} now holds the slot. Send a new request for academy review to use this browser.`);
+        return;
+      }
+      if (!response.ok) throw new Error(result.error ?? "A secure session could not be started.");
       if (!result.destination) throw new Error("A secure session started, but the account destination could not be loaded.");
       router.replace(result.destination);
       router.refresh();
@@ -110,7 +117,7 @@ export default function DeviceResetForm({ userId }: { userId: string }) {
     {message && <p className="form-message" role="status">{message}</p>}
   </div>;
 
-  if (request?.status === "approved") return <div className="auth-form-wrap">
+  if (request?.status === "approved" && !requestAgain) return <div className="auth-form-wrap">
     <p className="form-success" role="status">Your {request.requested_kind === "laptop" ? "laptop" : "phone or tablet"} reset was approved. Retry this device to continue.</p>
     <button className="button-secondary mt-3 w-full" type="button" onClick={retry} disabled={busy}>{busy ? "Checking…" : "Retry this device"}</button>
     {message && <p className="form-message" role="status">{message}</p>}
@@ -118,6 +125,7 @@ export default function DeviceResetForm({ userId }: { userId: string }) {
 
   return <div className="auth-form-wrap">
     {request?.status === "rejected" && <p className="form-message" role="status">The last reset request was not approved{request.review_note ? `: ${request.review_note}` : ". You can submit a new request below."}</p>}
+    {request?.status === "approved" && requestAgain && <p className="form-message" role="status">The previous approval has already freed a slot once. Submit a new request if you need to register a different browser or laptop.</p>}
     <form className="auth-form" onSubmit={submit}>
       <label className="field-label" htmlFor="device-kind">Device slot</label>
       <select className="text-field" id="device-kind" value={kind} onChange={(event) => setKind(event.target.value as "phone" | "laptop")}><option value="phone">Phone or tablet</option><option value="laptop">Laptop</option></select>
